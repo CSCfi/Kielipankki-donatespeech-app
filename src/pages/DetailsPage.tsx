@@ -92,31 +92,43 @@ export default function DetailsPage() {
     }
 
     setDeletingIds(idsToDelete);
+    setError("");
     try {
-      setError("");
-      await Promise.all(
-        idsToDelete.map((recordingId) =>
-          platformApi.deleteByRecordingId(recordingId),
+      const results = await Promise.allSettled(
+        recordingsToDelete.map((recording) =>
+          platformApi.deleteByRecordingId(recording.recordingId),
         ),
       );
 
-      const deletedDurationSeconds = recordingsToDelete.reduce(
+      const succeeded = recordingsToDelete.filter(
+        (_, i) => results[i].status === "fulfilled",
+      );
+      const failedCount = results.filter((r) => r.status === "rejected").length;
+
+      const succeededDurationSeconds = succeeded.reduce(
         (total, recording) => total + Math.floor(recording.duration ?? 0),
         0,
       );
-      if (deletedDurationSeconds > 0) {
-        subtractRecordedSeconds(deletedDurationSeconds);
+      if (succeededDurationSeconds > 0) {
+        subtractRecordedSeconds(succeededDurationSeconds);
       }
 
-      const deletedIdSet = new Set(idsToDelete);
+      const succeededIdSet = new Set(
+        succeeded.map((recording) => recording.recordingId),
+      );
       setRecordings((prev) =>
-        prev.filter((recording) => !deletedIdSet.has(recording.recordingId)),
+        prev.filter((recording) => !succeededIdSet.has(recording.recordingId)),
       );
       totalRecorded.refresh();
-    } catch (err) {
-      console.error("Failed to delete selected recordings:", err);
-      setError(`Failed to delete recordings: ${String(err)}`);
-      await fetchRecordings();
+
+      if (failedCount > 0) {
+        console.error(
+          `Failed to delete ${failedCount} of ${recordingsToDelete.length} recordings.`,
+        );
+        setError(
+          `Failed to delete ${failedCount} of ${recordingsToDelete.length} recordings.`,
+        );
+      }
     } finally {
       setDeletingIds([]);
     }
