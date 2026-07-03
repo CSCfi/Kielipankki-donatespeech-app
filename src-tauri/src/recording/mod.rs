@@ -133,7 +133,7 @@ fn decode_wav(data: &[u8]) -> Result<(Vec<i32>, u32, u16, u16), String> {
 
 /// Save audio recording based on detected format
 /// 
-/// WAV files are decoded and converted to FLAC for compression.
+/// WAV files are saved as-is for playback compatibility in embedded WebViews.
 /// M4A/AAC files are saved as-is without re-encoding.
 /// Returns metadata about the saved file.
 pub fn save_recording_as_flac(
@@ -162,9 +162,9 @@ pub fn save_recording_as_flac(
     // Handle based on format
     match format {
         AudioFormat::Wav => {
-            // Convert WAV to FLAC
-            debug_log!("[AUDIO] Converting WAV to FLAC...");
-            convert_wav_to_flac(audio_data, &recording_id, recordings_dir)
+            // Save WAV as-is for maximum playback compatibility.
+            debug_log!("[AUDIO] Saving WAV file as-is...");
+            save_wav_file(audio_data, &recording_id, recordings_dir)
         },
         AudioFormat::M4a | AudioFormat::Adts => {
             // Save M4A/ADTS as-is
@@ -172,6 +172,39 @@ pub fn save_recording_as_flac(
             save_m4a_file(audio_data, &recording_id, recordings_dir)
         },
     }
+}
+
+/// Save WAV audio file as-is without conversion.
+fn save_wav_file(
+    audio_data: &[u8],
+    recording_id: &str,
+    recordings_dir: &PathBuf,
+) -> Result<AudioMetadata, String> {
+    let filename = format!("{}.wav", recording_id);
+    let output_path = recordings_dir.join(&filename);
+
+    debug_log!("[WAV] Decoding WAV metadata before write...");
+    let (samples, sample_rate, bits_per_sample, channels) = decode_wav(audio_data)?;
+    let sample_count = samples.len();
+    let duration_seconds = sample_count as f64 / (sample_rate as f64 * channels as f64);
+
+    debug_log!("[WAV] Writing {} bytes to {:?}", audio_data.len(), output_path);
+    let mut file = File::create(&output_path)
+        .map_err(|e| format!("Failed to create WAV file: {}", e))?;
+
+    file.write_all(audio_data)
+        .map_err(|e| format!("Failed to write WAV file: {}", e))?;
+
+    debug_log!("[WAV] Successfully saved recording: {}", filename);
+
+    Ok(AudioMetadata {
+        filename,
+        duration_seconds,
+        sample_rate,
+        bit_depth: bits_per_sample,
+        channels,
+        content_type: "audio/wav".to_string(),
+    })
 }
 
 /// Convert WAV audio to FLAC format

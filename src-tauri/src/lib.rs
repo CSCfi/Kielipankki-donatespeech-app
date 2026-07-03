@@ -53,6 +53,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             commands::get_recordings,
+            commands::get_recording_audio,
             commands::delete_recording,
             commands::delete_by_recording_id,
             commands::insert_test_recording,

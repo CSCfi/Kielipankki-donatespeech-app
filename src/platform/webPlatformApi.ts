@@ -316,6 +316,10 @@ export const webPlatformApi: PlatformApi = {
     );
   },
 
+  async getRecordingAudio() {
+    throw new Error(NOT_IMPLEMENTED_ERROR);
+  },
+
   async insertTestRecording() {
     const testDurationSeconds = 15;
     const mockRecording = createMockRecording(

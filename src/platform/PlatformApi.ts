@@ -29,6 +29,7 @@ export interface PlatformApi {
     themeId?: string,
   ): Promise<Schedule>;
   getRecordings(): Promise<Recording[]>;
+  getRecordingAudio(recordingId: string): Promise<number[]>;
   insertTestRecording(): Promise<void>;
   deleteByRecordingId(recordingId: string): Promise<void>;
   uploadPendingRecordings(): Promise<string>;

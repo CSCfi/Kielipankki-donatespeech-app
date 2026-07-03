@@ -88,6 +88,10 @@ export const tauriPlatformApi: PlatformApi = {
     return invoke<Recording[]>("get_recordings");
   },
 
+  getRecordingAudio(recordingId) {
+    return invoke<number[]>("get_recording_audio", { recordingId });
+  },
+
   insertTestRecording() {
     return invoke<void>("insert_test_recording");
   },

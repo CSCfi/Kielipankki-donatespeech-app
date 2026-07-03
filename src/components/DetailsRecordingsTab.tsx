@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Recording } from "../types";
 import { useTranslation } from "../hooks/useTranslation";
+import { platformApi } from "@/platform";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
 import { RecordingItem } from "./RecordingItem";
@@ -29,9 +30,25 @@ export function DetailsRecordingsTab({
   const { getString } = useTranslation();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
+  const [activePlaybackRecordingId, setActivePlaybackRecordingId] = useState<
+    string | null
+  >(null);
+  const [loadedPlaybackRecordingId, setLoadedPlaybackRecordingId] = useState<
+    string | null
+  >(null);
+  const [loadingPlaybackRecordingId, setLoadingPlaybackRecordingId] = useState<
+    string | null
+  >(null);
+  const [playbackErrorByRecordingId, setPlaybackErrorByRecordingId] = useState<
+    Record<string, string>
+  >({});
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const activeBlobUrlRef = useRef<string | null>(null);
 
-  const filteredRecordings = recordings.filter(
-    (recording) => recording.clientId === activeClientId,
+  const filteredRecordings = useMemo(
+    () =>
+      recordings.filter((recording) => recording.clientId === activeClientId),
+    [recordings, activeClientId],
   );
   const filteredRecordingIds = useMemo(
     () => filteredRecordings.map((recording) => recording.recordingId),
@@ -47,11 +64,68 @@ export function DetailsRecordingsTab({
       selectedIds.includes(recordingId),
     );
 
+  const cleanupActiveBlobUrl = () => {
+    if (!activeBlobUrlRef.current) {
+      return;
+    }
+
+    URL.revokeObjectURL(activeBlobUrlRef.current);
+    activeBlobUrlRef.current = null;
+  };
+
+  const stopPlayback = (clearLoaded = true) => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current.onended = null;
+      audioRef.current.onerror = null;
+    }
+    setActivePlaybackRecordingId(null);
+    setLoadingPlaybackRecordingId(null);
+    if (clearLoaded) {
+      setLoadedPlaybackRecordingId(null);
+      cleanupActiveBlobUrl();
+    }
+  };
+
   useEffect(() => {
-    setSelectedIds((prev) =>
-      prev.filter((recordingId) => filteredRecordingIds.includes(recordingId)),
-    );
+    setSelectedIds((prev) => {
+      const next = prev.filter((recordingId) =>
+        filteredRecordingIds.includes(recordingId),
+      );
+
+      if (next.length === prev.length) {
+        return prev;
+      }
+
+      return next;
+    });
   }, [filteredRecordingIds]);
+
+  useEffect(() => {
+    return () => {
+      stopPlayback();
+    };
+  }, []);
+
+  useEffect(() => {
+    const missingActive =
+      activePlaybackRecordingId &&
+      !filteredRecordingIds.includes(activePlaybackRecordingId);
+    const missingLoaded =
+      loadedPlaybackRecordingId &&
+      !filteredRecordingIds.includes(loadedPlaybackRecordingId);
+
+    if (!missingActive && !missingLoaded) {
+      return;
+    }
+
+    stopPlayback();
+  }, [
+    activePlaybackRecordingId,
+    loadedPlaybackRecordingId,
+    filteredRecordingIds,
+  ]);
 
   const toggleSelection = (recordingId: string) => {
     setSelectedIds((prev) =>
@@ -77,6 +151,138 @@ export function DetailsRecordingsTab({
     await onDeleteSelected(selectedRecordings);
     setShowConfirmDialog(false);
     setSelectedIds([]);
+  };
+
+  const getRecordingPlaybackMimeType = (
+    recording: RecordingWithDuration,
+  ): string => {
+    if (recording.metadata) {
+      try {
+        const parsed = JSON.parse(recording.metadata) as {
+          contentType?: string;
+        };
+        if (typeof parsed.contentType === "string" && parsed.contentType) {
+          return parsed.contentType;
+        }
+      } catch {
+        // Ignore metadata parse errors and fall back to extension mapping.
+      }
+    }
+
+    const extension = recording.fileName?.split(".").pop()?.toLowerCase();
+    const mimeByExtension: Record<string, string> = {
+      flac: "audio/flac",
+      wav: "audio/wav",
+      m4a: "audio/mp4",
+      mp3: "audio/mpeg",
+      ogg: "audio/ogg",
+      webm: "audio/webm",
+    };
+
+    return extension
+      ? mimeByExtension[extension] || "audio/flac"
+      : "audio/flac";
+  };
+
+  const handleTogglePlayback = async (recording: RecordingWithDuration) => {
+    if (activePlaybackRecordingId === recording.recordingId) {
+      stopPlayback();
+      return;
+    }
+
+    if (
+      audioRef.current &&
+      loadedPlaybackRecordingId === recording.recordingId
+    ) {
+      try {
+        audioRef.current.currentTime = 0;
+        await audioRef.current.play();
+        setActivePlaybackRecordingId(recording.recordingId);
+        setPlaybackErrorByRecordingId((prev) => ({
+          ...prev,
+          [recording.recordingId]: "",
+        }));
+      } catch (err) {
+        console.error("Retry play failed:", err);
+        setPlaybackErrorByRecordingId((prev) => ({
+          ...prev,
+          [recording.recordingId]: getString("DetailsRecordingsPlaybackFailed"),
+        }));
+      }
+      return;
+    }
+
+    stopPlayback();
+    setPlaybackErrorByRecordingId((prev) => ({
+      ...prev,
+      [recording.recordingId]: "",
+    }));
+    setLoadingPlaybackRecordingId(recording.recordingId);
+
+    try {
+      const audioBytes = await platformApi.getRecordingAudio(
+        recording.recordingId,
+      );
+      const mimeType = getRecordingPlaybackMimeType(recording);
+      const blobUrl = URL.createObjectURL(
+        new Blob([new Uint8Array(audioBytes)], { type: mimeType }),
+      );
+
+      if (!audioRef.current) {
+        audioRef.current = new Audio();
+      }
+
+      const audio = audioRef.current;
+      audio.src = blobUrl;
+      activeBlobUrlRef.current = blobUrl;
+      setLoadedPlaybackRecordingId(recording.recordingId);
+      audio.onended = () => {
+        setActivePlaybackRecordingId(null);
+        setLoadingPlaybackRecordingId(null);
+      };
+      audio.onerror = () => {
+        setActivePlaybackRecordingId(null);
+        setLoadingPlaybackRecordingId(null);
+        setPlaybackErrorByRecordingId((prev) => ({
+          ...prev,
+          [recording.recordingId]: getString("DetailsRecordingsPlaybackFailed"),
+        }));
+        stopPlayback();
+      };
+
+      await audio.play();
+      setActivePlaybackRecordingId(recording.recordingId);
+    } catch (err) {
+      console.error("Failed to play recording:", err);
+      if (err instanceof DOMException && err.name === "NotAllowedError") {
+        setPlaybackErrorByRecordingId((prev) => ({
+          ...prev,
+          [recording.recordingId]: getString(
+            "DetailsRecordingsPlaybackTapAgain",
+          ),
+        }));
+      } else {
+        const errMessage =
+          err instanceof Error && err.message
+            ? `${getString("DetailsRecordingsPlaybackFailed")}: ${err.message}`
+            : getString("DetailsRecordingsPlaybackFailed");
+        setPlaybackErrorByRecordingId((prev) => ({
+          ...prev,
+          [recording.recordingId]: errMessage,
+        }));
+        stopPlayback();
+      }
+      return;
+    } finally {
+      setLoadingPlaybackRecordingId((current) =>
+        current === recording.recordingId ? null : current,
+      );
+    }
+
+    setPlaybackErrorByRecordingId((prev) => ({
+      ...prev,
+      [recording.recordingId]: "",
+    }));
   };
 
   return (
@@ -130,6 +336,14 @@ export function DetailsRecordingsTab({
               selected={selectedIds.includes(recording.recordingId)}
               isDeleting={deletingIdSet.has(recording.recordingId)}
               onToggleSelection={toggleSelection}
+              isPlaying={activePlaybackRecordingId === recording.recordingId}
+              isPlaybackLoading={
+                loadingPlaybackRecordingId === recording.recordingId
+              }
+              playbackError={
+                playbackErrorByRecordingId[recording.recordingId] || null
+              }
+              onTogglePlayback={handleTogglePlayback}
             />
           ))}
         </div>

@@ -68,6 +68,43 @@ pub fn get_recordings(db: State<database::Database>) -> Result<Vec<Recording>, S
     database::get_recordings(db.connection())
 }
 
+/// Tauri command to read local recording audio bytes by recording ID.
+#[tauri::command]
+pub fn get_recording_audio(
+    db: State<database::Database>,
+    app_handle: AppHandle,
+    recording_id: String,
+) -> Result<Vec<u8>, String> {
+    let recording = database::get_recording_by_id(db.connection(), &recording_id)?;
+
+    let filename = recording
+        .file_name
+        .ok_or_else(|| format!("Recording has no file name: {}", recording_id))?;
+
+    let basename = std::path::Path::new(&filename)
+        .file_name()
+        .and_then(|value| value.to_str())
+        .ok_or_else(|| format!("Invalid recording file name: {}", filename))?;
+
+    let app_data_dir = app_handle
+        .path()
+        .app_data_dir()
+        .map_err(|e| format!("Failed to get app data directory: {}", e))?;
+
+    let recordings_dir = app_data_dir.join("recordings");
+    let file_path = recordings_dir.join(basename);
+
+    if !file_path.exists() {
+        return Err(format!(
+            "Recording audio file not found: {}",
+            file_path.display()
+        ));
+    }
+
+    std::fs::read(&file_path)
+        .map_err(|e| format!("Failed to read recording audio file: {}", e))
+}
+
 /// Tauri command to delete a recording by ID
 /// Deletes both the database entry and the FLAC file from disk
 #[tauri::command]
@@ -315,10 +352,19 @@ fn save_recording_bytes(
 
     let audio_metadata = recording::save_recording_as_flac(&audio_data, &recordings_dir)?;
 
-    debug_log!("Saved FLAC file: {}, duration: {:.2}s",
+    debug_log!("Saved recording file: {}, duration: {:.2}s",
         audio_metadata.filename, audio_metadata.duration_seconds);
 
-    let recording_id = audio_metadata.filename.trim_end_matches(".flac").to_string();
+    let recording_id = Path::new(&audio_metadata.filename)
+        .file_stem()
+        .and_then(|value| value.to_str())
+        .ok_or_else(|| {
+            format!(
+                "Failed to derive recording id from filename: {}",
+                audio_metadata.filename
+            )
+        })?
+        .to_string();
     // Prefer the OS-measured duration from the recording plugin.  Fall back to
     // what audio parsing could determine (works for WAV/FLAC; 0 for M4A/AAC
     // containers where we cannot parse duration without a full demuxer).

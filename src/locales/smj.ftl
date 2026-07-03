@@ -184,3 +184,11 @@ DetailsRecordingsCancel = Cancel
 DetailsRecordingsDelete = Delete
 DetailsRecordingsDeleting = Deleting...
 DetailsRecordingsSelectAriaLabel = Select recording { $name }
+
+DetailsRecordingsPlay = Play
+DetailsRecordingsStop = Stop
+DetailsRecordingsPlaybackLoading = Loading...
+DetailsRecordingsPlaybackFailed = Playback failed
+DetailsRecordingsPlayAriaLabel = Play recording { $name }
+DetailsRecordingsStopAriaLabel = Stop recording { $name }
+DetailsRecordingsPlaybackTapAgain = Tap play again
