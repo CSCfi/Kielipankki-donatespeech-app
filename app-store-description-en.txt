@@ -23,7 +23,7 @@ PRIVACY, ETHICS AND DATA SECURITY
 • No account, name or email address required — recordings are linked only to a randomly generated anonymous ID stored on your device.
 • No tracking, analytics, advertising or cookies.
 • Recordings are uploaded over HTTPS and stored securely in Microsoft Azure (EU/EEA region) with restricted staff access.
-• You can request deletion of all your data at any time: find your client ID in the app's privacy section and email feedback@divvun.no.
+• You can delete recordings directly in the app, and you can also request deletion of all your data at any time: find your client ID in the app's privacy section and email feedback@divvun.no.
 • UiT – The Arctic University of Norway is the data controller and handles all data in line with applicable ethical and legal safeguards.
 
 PARTNERS AND CAMPAIGN
