@@ -1,6 +1,5 @@
 import { CloudCheck, CloudOff } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import type { FluentVariable } from "@fluent/bundle";
 import type { Recording } from "../types";
 import { useTranslation } from "../hooks/useTranslation";
 import { formatTotalRecorded } from "../utils/preferences";
@@ -141,15 +140,15 @@ export function DetailsRecordingsTab({
             </button>
           </div>
 
-          {filteredRecordings.map((recording) =>
-            renderRecordingItem(
-              recording,
-              selectedIds.includes(recording.recordingId),
-              deletingIdSet.has(recording.recordingId),
-              toggleSelection,
-              getString,
-            ),
-          )}
+          {filteredRecordings.map((recording) => (
+            <RecordingItem
+              key={recording.recordingId}
+              recording={recording}
+              selected={selectedIds.includes(recording.recordingId)}
+              isDeleting={deletingIdSet.has(recording.recordingId)}
+              onToggleSelection={toggleSelection}
+            />
+          ))}
         </div>
       )}
 
@@ -190,21 +189,22 @@ export function DetailsRecordingsTab({
   );
 }
 
-function renderRecordingItem(
-  recording: RecordingWithDuration,
-  selected: boolean,
-  isDeleting: boolean,
-  onToggleSelection: (recordingId: string) => void,
-  getString: (
-    id: string,
-    args?: Record<string, FluentVariable> | null,
-  ) => string,
-): import("react/jsx-runtime").JSX.Element {
+interface RecordingItemProps {
+  recording: RecordingWithDuration;
+  selected: boolean;
+  isDeleting: boolean;
+  onToggleSelection: (recordingId: string) => void;
+}
+
+function RecordingItem({
+  recording,
+  selected,
+  isDeleting,
+  onToggleSelection,
+}: RecordingItemProps) {
+  const { getString } = useTranslation();
   return (
-    <div
-      key={recording.recordingId}
-      className="flex items-center justify-between p-3.5 px-4 bg-white border border-border rounded-xl"
-    >
+    <div className="flex items-center justify-between p-3.5 px-4 bg-white border border-border rounded-xl">
       <div className="pr-3">
         <input
           type="checkbox"
