@@ -32,7 +32,7 @@ export default function DetailsPage() {
   const [recordings, setRecordings] = useState<RecordingWithDuration[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string>("");
-  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [deletingIds, setDeletingIds] = useState<string[]>([]);
   const [clientId, setClientId] = useState(getClientId());
   const [identities, setIdentities] = useState(getLocalIdentities());
   const [copiedClientId, setCopiedClientId] = useState(false);
@@ -80,26 +80,45 @@ export default function DetailsPage() {
     fetchRecordings();
   }, []);
 
-  const handleDelete = async (recording: RecordingWithDuration) => {
-    setDeletingId(recording.recordingId);
+  const handleDeleteSelected = async (
+    recordingsToDelete: RecordingWithDuration[],
+  ) => {
+    const idsToDelete = recordingsToDelete.map(
+      (recording) => recording.recordingId,
+    );
+
+    if (idsToDelete.length === 0) {
+      return;
+    }
+
+    setDeletingIds(idsToDelete);
     try {
       setError("");
-      await platformApi.deleteByRecordingId(recording.recordingId);
+      await Promise.all(
+        idsToDelete.map((recordingId) =>
+          platformApi.deleteByRecordingId(recordingId),
+        ),
+      );
 
-      // Subtract duration from total recorded time
-      if (recording.duration) {
-        subtractRecordedSeconds(Math.floor(recording.duration));
+      const deletedDurationSeconds = recordingsToDelete.reduce(
+        (total, recording) => total + Math.floor(recording.duration ?? 0),
+        0,
+      );
+      if (deletedDurationSeconds > 0) {
+        subtractRecordedSeconds(deletedDurationSeconds);
       }
+
+      const deletedIdSet = new Set(idsToDelete);
       setRecordings((prev) =>
-        prev.filter((r) => r.recordingId !== recording.recordingId),
+        prev.filter((recording) => !deletedIdSet.has(recording.recordingId)),
       );
       totalRecorded.refresh();
     } catch (err) {
-      console.error("Failed to delete recording:", err);
-      setError(`Failed to delete recording: ${String(err)}`);
+      console.error("Failed to delete selected recordings:", err);
+      setError(`Failed to delete recordings: ${String(err)}`);
       await fetchRecordings();
     } finally {
-      setDeletingId(null);
+      setDeletingIds([]);
     }
   };
 
@@ -166,8 +185,8 @@ export default function DetailsPage() {
             loading={loading}
             error={error}
             recordings={recordings}
-            deletingId={deletingId}
-            onDelete={handleDelete}
+            deletingIds={deletingIds}
+            onDeleteSelected={handleDeleteSelected}
           />
         ) : (
           <DetailsPrivacyTab

@@ -173,3 +173,14 @@ ThemesPageItemsCount = element
 ThemesPageNoValidThemesError = Inga giltiga teman var tillgängliga för detta språk. Försök med ett annat språk
 
 ThemesPageTitleText = Berätta en saga för språkets framtid, skänk din röst som gåva.
+
+DetailsRecordingsEmpty = No recordings yet.
+DetailsRecordingsSelectAll = Select all
+DetailsRecordingsClearSelection = Clear selection
+DetailsRecordingsDeleteSelected = Delete selected ({ $count })
+DetailsRecordingsDeleteConfirmTitle = Delete selected recordings?
+DetailsRecordingsDeleteConfirmBody = This will permanently delete { $count } recordings.
+DetailsRecordingsCancel = Cancel
+DetailsRecordingsDelete = Delete
+DetailsRecordingsDeleting = Deleting...
+DetailsRecordingsSelectAriaLabel = Select recording { $name }

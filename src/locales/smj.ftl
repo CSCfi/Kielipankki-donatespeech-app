@@ -173,3 +173,14 @@ ThemesPageItemsCount = { $count } tiema
 ThemesPageNoValidThemesError = E gávnnu tiemá dán giellaj, vállji ietjá gielav.
 
 ThemesPageTitleText = Håla gielat boahtteájge diehti - donierista jienat sjiellan!
+
+DetailsRecordingsEmpty = No recordings yet.
+DetailsRecordingsSelectAll = Select all
+DetailsRecordingsClearSelection = Clear selection
+DetailsRecordingsDeleteSelected = Delete selected ({ $count })
+DetailsRecordingsDeleteConfirmTitle = Delete selected recordings?
+DetailsRecordingsDeleteConfirmBody = This will permanently delete { $count } recordings.
+DetailsRecordingsCancel = Cancel
+DetailsRecordingsDelete = Delete
+DetailsRecordingsDeleting = Deleting...
+DetailsRecordingsSelectAriaLabel = Select recording { $name }
