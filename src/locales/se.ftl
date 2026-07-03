@@ -152,7 +152,7 @@ TermsPrivacyLink = Eanet dieđut dan birra mo persovdnadieđut gieđahallojit
 
 TermsPrivacyTitle = Mo persovdnadieđut gieđahallojit?
 
-TermsRightsBody = Go skeŋket du báddemiid, de attát ii-eksklusiiva, royaltykeahtes liseanssa geavahit, vurket ja juogadit báddemiid sámi gielaid dutkamii ja giellateknologiija ovdánahttimii. Sáhtát dáhttut min sihkkut buot báddemiid mat leat čatnon du geavaheaddji-ID:i maid gávnnat dán áppas čujuhusa feedback@divvun.no bokte.
+TermsRightsBody = Go skeŋket du báddemiid, de attát ii-eksklusiiva, royaltykeahtes liseanssa geavahit, vurket ja juogadit báddemiid sámi gielaid dutkamii ja giellateknologiija ovdánahttimii. Jus háliidat sihkkut báddemiid, de sáhtát dan dahkat juogo áppas, dahje dáhttut min sihkkut buot báddemiid mat leat čatnon du geavaheaddji-ID:i. Máŋges geavaheaddji-ID maid gávnnat dán áppas ja sáddes dieđu feedback@divvun.no čujuhussii.
 
 TermsRightsTitle = Vuoigatvuođat čatnon du hállamii
 
