@@ -24,6 +24,40 @@ DetailsInfoTabTitle = Bïevnesh
 
 DetailsPrivacyTitle = 
 
+DetailsRecordingsCancel = Cancel
+
+DetailsRecordingsClearSelection = Clear selection
+
+DetailsRecordingsDelete = Delete
+
+DetailsRecordingsDeleteConfirmBody = This will permanently delete { $count } recordings.
+
+DetailsRecordingsDeleteConfirmTitle = Delete selected recordings?
+
+DetailsRecordingsDeleteSelected = Delete selected ({ $count })
+
+DetailsRecordingsDeleting = Deleting...
+
+DetailsRecordingsEmpty = No recordings yet.
+
+DetailsRecordingsPlay = Play
+
+DetailsRecordingsPlayAriaLabel = Play recording { $name }
+
+DetailsRecordingsPlaybackFailed = Playback failed
+
+DetailsRecordingsPlaybackLoading = Loading...
+
+DetailsRecordingsPlaybackTapAgain = Tap play again
+
+DetailsRecordingsSelectAll = Select all
+
+DetailsRecordingsSelectAriaLabel = Select recording { $name }
+
+DetailsRecordingsStop = Stop
+
+DetailsRecordingsStopAriaLabel = Stop recording { $name }
+
 DetailsRecordingsTabTitle = 
 
 DetailsRemoveBody = 
@@ -173,22 +207,3 @@ ThemesPageItemsCount = { $count } boelhkh
 ThemesPageNoValidThemesError = Ij naan aamhtese dan gïelesne gååvnesh, veeljh jeatjah gïele.
 
 ThemesPageTitleText = Soptsesth akte heamture gïelen båetije biejjien åvteste, vedtieh dov gïele vadtesinie.
-
-DetailsRecordingsEmpty = No recordings yet.
-DetailsRecordingsSelectAll = Select all
-DetailsRecordingsClearSelection = Clear selection
-DetailsRecordingsDeleteSelected = Delete selected ({ $count })
-DetailsRecordingsDeleteConfirmTitle = Delete selected recordings?
-DetailsRecordingsDeleteConfirmBody = This will permanently delete { $count } recordings.
-DetailsRecordingsCancel = Cancel
-DetailsRecordingsDelete = Delete
-DetailsRecordingsDeleting = Deleting...
-DetailsRecordingsSelectAriaLabel = Select recording { $name }
-
-DetailsRecordingsPlay = Play
-DetailsRecordingsStop = Stop
-DetailsRecordingsPlaybackLoading = Loading...
-DetailsRecordingsPlaybackFailed = Playback failed
-DetailsRecordingsPlayAriaLabel = Play recording { $name }
-DetailsRecordingsStopAriaLabel = Stop recording { $name }
-DetailsRecordingsPlaybackTapAgain = Tap play again

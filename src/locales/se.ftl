@@ -24,6 +24,40 @@ DetailsInfoTabTitle = Dieđut
 
 DetailsPrivacyTitle = Diehtosuodji
 
+DetailsRecordingsCancel = Gáđa
+
+DetailsRecordingsClearSelection = Jávkat merkema
+
+DetailsRecordingsDelete = Sihko
+
+DetailsRecordingsDeleteConfirmBody = { $count } báddema jávket jus čađahat sihkkuma.
+
+DetailsRecordingsDeleteConfirmTitle = Háliidat go sihkkut válljejuvvon báddemiid?
+
+DetailsRecordingsDeleteSelected = Sikho ({ $count }) báddema
+
+DetailsRecordingsDeleting = Sihkkumin …
+
+DetailsRecordingsEmpty = Eai gávdno báddemat.
+
+DetailsRecordingsPlay = Čuojat
+
+DetailsRecordingsPlayAriaLabel = Čuojat { $name }
+
+DetailsRecordingsPlaybackFailed = Čuojaheapmi filtii
+
+DetailsRecordingsPlaybackLoading = Viežžamin …
+
+DetailsRecordingsPlaybackTapAgain = Coahkkal čuojat fas
+
+DetailsRecordingsSelectAll = Merkes buot
+
+DetailsRecordingsSelectAriaLabel = Merkes { $name }
+
+DetailsRecordingsStop = Bisset
+
+DetailsRecordingsStopAriaLabel = Bisset { $name }
+
 DetailsRecordingsTabTitle = Báddemat
 
 DetailsRemoveBody = Jus háliidat sihkkut hállama maid leat skeŋken, máŋges geavaheaddji-ID maid gávnnat dás, ja sáddes dieđu feedback@divvun.no:i. Mii de sihkkut buot báddemiid mat leat čatnon dán ID:i.
@@ -174,21 +208,3 @@ ThemesPageNoValidThemesError = Eai lean gustovaš fáttát dán gielas. Válljes
 
 ThemesPageTitleText = Máinnas gielat boahtteáigái – attes jienat šiellan!
 
-DetailsRecordingsEmpty = Eai gávdno báddemat.
-DetailsRecordingsSelectAll = Merkes buot
-DetailsRecordingsClearSelection = Jávkat merkema
-DetailsRecordingsDeleteSelected = Sikho ({ $count }) báddema
-DetailsRecordingsDeleteConfirmTitle = Háliidat go sihkkut válljejuvvon báddemiid?
-DetailsRecordingsDeleteConfirmBody = { $count } báddema jávket jus čađahat sihkkuma.
-DetailsRecordingsCancel = Gáđa
-DetailsRecordingsDelete = Sihko
-DetailsRecordingsDeleting = Sihkkumin …
-DetailsRecordingsSelectAriaLabel = Merkes { $name }
-
-DetailsRecordingsPlay = Čuojat
-DetailsRecordingsStop = Bisset
-DetailsRecordingsPlaybackLoading = Viežžamin …
-DetailsRecordingsPlaybackFailed = Čuojaheapmi filtii
-DetailsRecordingsPlayAriaLabel = Čuojat { $name }
-DetailsRecordingsStopAriaLabel = Bisset { $name }
-DetailsRecordingsPlaybackTapAgain = Coahkkal čuojat fas
