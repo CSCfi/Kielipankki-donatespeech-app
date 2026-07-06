@@ -392,7 +392,7 @@ function importTable(localesDir, inputFile, formatOption) {
     const entries = keyOrder.map((key) =>
       serializeFtlEntry(key, values.get(key)),
     );
-    const body = `${entries.join("\n\n")}\n`;
+    const body = `${entries.join("\n")}\n`;
     fs.writeFileSync(targetFile, `${headerComment}${body}`, "utf-8");
   }
 
