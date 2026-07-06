@@ -24,7 +24,7 @@ DetailsInfoTabTitle = Dieđut
 
 DetailsPrivacyTitle = Diehtosuodji
 
-DetailsRecordingsCancel = Gáđa
+DetailsRecordingsCancel = Gaskkalduhte
 
 DetailsRecordingsClearSelection = Jávkat merkema
 
@@ -48,7 +48,7 @@ DetailsRecordingsPlaybackFailed = Čuojaheapmi filtii
 
 DetailsRecordingsPlaybackLoading = Viežžamin …
 
-DetailsRecordingsPlaybackTapAgain = Coahkkal čuojat fas
+DetailsRecordingsPlaybackTapAgain = Joatkke čuojaheames
 
 DetailsRecordingsSelectAll = Merkes buot
 
@@ -162,7 +162,7 @@ TermsAdditionalWebsiteLink = jietnašiella.org
 
 TermsAdditionalWebsiteUrl = https://jietnašiella.org
 
-TermsAppropriateUseBody = Buohkat geat háliidit skeŋket hállama fertejit geavahit iežaset ovttadaga skeŋkedettiin.
+TermsAppropriateUseBody = Ráhkat ođđa anonyma identitehta jus ođđa olmmoš geavaha áppa.
 
 TermsAppropriateUseTitle = Áppgeavaheapmi
 
@@ -174,11 +174,11 @@ TermsGeneralTitle = Geavahaneavttut
 
 TermsGeneralUrl = https://jietnašiella.org
 
-TermsHelloBody = Go leat lohkan dáid oanehis dieđuid prošeavtta birra, de sáhtát válljet fáttá ja skeŋket du hállama.
+TermsHelloBody = Go leat lohkan dáid oanehis dieđuid prošeavtta birra, de sáhtát válljet fáttá ja skeŋkegoahtit du hállama.
 
 TermsHelloTitle = Giitu go finadat
 
-TermsOwnershipBody1 = This project is operated by UiT The Arctic University of Norway (Divvun).
+TermsOwnershipBody1 = Divvun, ossodat UiT Norgga árktalaš universitehtas, jođiha dán prošeavtta.
 
 TermsOwnershipTitle = Geat?
 
