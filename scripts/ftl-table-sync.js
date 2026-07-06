@@ -256,10 +256,10 @@ function detectDelimiter(filePath, formatOption) {
 }
 
 function languageSort(a, b) {
-  if (a === "fi") {
+  if (a === "se") {
     return -1;
   }
-  if (b === "fi") {
+  if (b === "se") {
     return 1;
   }
   return a.localeCompare(b);
@@ -290,7 +290,7 @@ function exportTable(localesDir, outputFile, formatOption) {
     parsedByLocale.set(locale, parseFtl(content));
   }
 
-  const baseLocale = locales.includes("fi") ? "fi" : locales[0];
+  const baseLocale = locales.includes("se") ? "se" : locales[0];
   const keyOrder = [...parsedByLocale.get(baseLocale).order];
   const knownKeys = new Set(keyOrder);
 
