@@ -1,6 +1,6 @@
 AppTitle = 
 BackToThemesButtonText = Takaisin aiheisiin
-ChooseLanguageTitle = Valitse kieli
+ChooseLanguageTitle = Valitse lahjoituskieli
 ChooseOptionText = Valitse vaihtoehto:
 ContinueSchedule = Jatkaa
 DetailsButtonText = Lisätietoa
@@ -10,13 +10,19 @@ DetailsIdentityEmailLinkedMessage = Sähköposti liitettiin paikalliseen anonyym
 DetailsIdentitySwitchedMessage = Vaihdettiin paikalliseen identiteettiin.
 DetailsIdentitySwitchFailedMessage = Identiteetin vaihtaminen epäonnistui.
 DetailsInfoTabTitle = Tiedot
-DetailsPrivacyTitle = 
-DetailsRecordingsCancel = 
+DetailsPrivacyTitle = Tietosuoja
 DetailsRecordingsClearSelection = 
 DetailsRecordingsDelete = 
-DetailsRecordingsDeleteConfirmBody = 
+DetailsRecordingsDeleteConfirmBody = { $count ->
+[one] 1 tallenne poistetaan pysyvästi, jos jatkat.
+*[other] { $count } tallennetta poistetaan pysyvästi, jos jatkat.
+}
 DetailsRecordingsDeleteConfirmTitle = 
-DetailsRecordingsDeleteSelected = 
+DetailsRecordingsDeleteSelected = { $count ->
+[0] Valitse poistettavat tallenteet.
+[one] Poista yksi valittu tallenne.
+*[other] Poista { $count } valittua tallennetta.
+}
 DetailsRecordingsDeleting = 
 DetailsRecordingsEmpty = 
 DetailsRecordingsPlay = 
@@ -46,7 +52,7 @@ LanguageLuleSami = Luulajansaame
 LanguageNorthSami = Pohjoissaame
 LanguageNorwegian = Norja (bokmål)
 LanguageNynorsk = Norja (nynorsk)
-LanguagePiteSami = 
+LanguagePiteSami = Piitimensaame
 LanguageSkoltSami = Koltansaame
 LanguageSouthSami = Eteläsaame
 LanguageSwedish = Ruotsi
@@ -92,7 +98,7 @@ TermsOwnershipBody1 =
 TermsOwnershipTitle = Kuka?
 TermsPrivacyLink = Lisätietoa henkilötietojen käsittelystä
 TermsPrivacyTitle = Miten henkilötietoja käsitellään?
-TermsRightsBody = 
+TermsRightsBody = Kun lahjoitat puhettasi, annat ei-yksinomaisen ja rojaltivapaan lisenssin käyttää, tallentaa ja kopioida tallenteitasi saamen kielten tutkimukseen ja työkalujen kehittämiseen. Jos haluat poistaa tallenteesi, voit joko tehdä sen sovelluksen tallennenäkymässä tai pyytää meitä poistamaan käyttäjätunnukseesi liittyvät tiedot. Kopioi käyttäjätunnuksesi ja lähetä se osoitteeseen feedback@divvun.no, niin poistamme tietosi.
 TermsRightsTitle = Oikeudet puheeseen
 TermsVoluntaryBody = Puheen lahjoittaminen ja henkilötietojen ilmoittaminen on täysin vapaaehtoista.
 TermsVoluntaryTitle = Täysin vapaaehtoista!
@@ -100,6 +106,10 @@ ThemeFallbackAltText = Aihe
 ThemesPageBody1Text = Valitse aihe, josta haluat puhua.
 ThemesPageBody2Text = Palvelu opastaa sinua eteenpäin.
 ThemesPageEmptyText = Aiheita ei ole saatavilla
-ThemesPageItemsCount = { $count } kpl
+ThemesPageItemsCount = { $count ->
+[0] Ei elementtejä
+[one] Yksi elementti
+*[other] { $count } elementtiä
+}
 ThemesPageNoValidThemesError = Tälle kielelle ei löytynyt kelvollisia aiheita. Kokeile toista kieltä.
 ThemesPageTitleText = 

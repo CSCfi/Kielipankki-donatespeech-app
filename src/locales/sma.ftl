@@ -14,9 +14,16 @@ DetailsPrivacyTitle =
 DetailsRecordingsCancel = Cancel
 DetailsRecordingsClearSelection = Clear selection
 DetailsRecordingsDelete = Delete
-DetailsRecordingsDeleteConfirmBody = This will permanently delete { $count } recordings.
+DetailsRecordingsDeleteConfirmBody = { $count ->
+[one] Okta bádden jávká jus čađahat sihkkuma.
+*[other] { $count } báddema jávket jus čađahat sihkkuma.
+}
 DetailsRecordingsDeleteConfirmTitle = Delete selected recordings?
-DetailsRecordingsDeleteSelected = Delete selected ({ $count })
+DetailsRecordingsDeleteSelected = { $count ->
+[0] Merke báddemiid maid háliidat sihkkut.
+[one] Sihko ovtta merkejuvvon báddema.
+*[other] Sihko { $count } merkejuvvon báddema.
+}
 DetailsRecordingsDeleting = Deleting...
 DetailsRecordingsEmpty = No recordings yet.
 DetailsRecordingsPlay = Play
@@ -100,6 +107,10 @@ ThemeFallbackAltText = Aamhtese
 ThemesPageBody1Text = Veeljh aamhtese man bïjre sïjhth soptsestidh
 ThemesPageBody2Text = Dïenesjem datnem vijriebasse bïhkede
 ThemesPageEmptyText = Aamhtesem ij gååvnesh.
-ThemesPageItemsCount = { $count } boelhkh
+ThemesPageItemsCount = { $count ->
+    [0] Inga element
+    [1] Ett element
+    *[other] { $count } boelhkh
+}
 ThemesPageNoValidThemesError = Ij naan aamhtese dan gïelesne gååvnesh, veeljh jeatjah gïele.
 ThemesPageTitleText = Soptsesth akte heamture gïelen båetije biejjien åvteste, vedtieh dov gïele vadtesinie.

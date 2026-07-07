@@ -1,6 +1,6 @@
 AppTitle = Jietnašiella
 BackToThemesButtonText = Ruovttoluotta fáttáide
-ChooseLanguageTitle = Válljes giela
+ChooseLanguageTitle = Válljes skeŋkengiela
 ChooseOptionText = Válljes eavttu
 ContinueSchedule = Joatkke
 DetailsButtonText = Eanet dieđut
@@ -14,9 +14,16 @@ DetailsPrivacyTitle = Diehtosuodji
 DetailsRecordingsCancel = Gaskkalduhte
 DetailsRecordingsClearSelection = Jávkat merkema
 DetailsRecordingsDelete = Sihko
-DetailsRecordingsDeleteConfirmBody = { $count } báddema jávket jus čađahat sihkkuma.
-DetailsRecordingsDeleteConfirmTitle = Háliidat go sihkkut válljejuvvon báddemiid?
-DetailsRecordingsDeleteSelected = Sikho ({ $count }) báddema
+DetailsRecordingsDeleteConfirmBody = { $count ->
+[one] Okta bádden jávká jus čađahat sihkkuma.
+*[other] { $count } báddema jávket jus čađahat sihkkuma.
+}
+DetailsRecordingsDeleteConfirmTitle = Háliidat go sihkkut merkejuvvon báddemiid?
+DetailsRecordingsDeleteSelected = { $count ->
+[0] Merke báddemiid maid háliidat sihkkut.
+[one] Sihko ovtta merkejuvvon báddema.
+*[other] Sihko { $count } merkejuvvon báddema.
+}
 DetailsRecordingsDeleting = Sihkkumin …
 DetailsRecordingsEmpty = Eai gávdno báddemat.
 DetailsRecordingsPlay = Čuojat
@@ -29,7 +36,7 @@ DetailsRecordingsSelectAriaLabel = Merkes { $name }
 DetailsRecordingsStop = Bisset
 DetailsRecordingsStopAriaLabel = Bisset { $name }
 DetailsRecordingsTabTitle = Báddemat
-DetailsRemoveBody = Jus háliidat sihkkut hállama maid leat skeŋken, máŋges geavaheaddji-ID maid gávnnat dás, ja sáddes dieđu feedback@divvun.no:i. Mii de sihkkut buot báddemiid mat leat čatnon dán ID:i.
+DetailsRemoveBody = Sáhtát sihkkut báddemiid dáppe áppas, dahje sáddet geavaheaddji-ID maid oainnát dás vuolábealde feedback@divvun.no:i. Mii de sihkkut buot báddemiid mat leat čatnon dán ID:i.
 DetailsRemoveButtonClickedTitle = Máŋgejuvvon
 DetailsRemoveButtonTitle = Máŋges geavaheaddji-ID
 DetailsRemoveTitle = Sihko dáhtaid
@@ -73,7 +80,7 @@ StartButtonText = Álgge
 StartRecording = Báddes
 StopRecording = Bisset báddema
 TermsAccept = Dohkkehan
-TermsAcceptBody = Go diettát Dohkkehan-boalu dás vuolábealde, dohkkehat hállanskeŋkema eavttuid. Jus leat vuollel 18 jagi, de du váldeguoddi dohkkeha eavttuid du ovddas.
+TermsAcceptBody = Go diettát Dohkkehan-boalu dás vuolábealde, dohkkehat hállanskeŋkema eavttuid.
 TermsAdditionalContact = UiT, Norgga árktalaš universitehta, Divvun
 TermsAdditionalEmail = feedback@divvun.no
 TermsAdditionalTitle = Eanet dieđut
@@ -93,13 +100,17 @@ TermsOwnershipTitle = Geat?
 TermsPrivacyLink = Eanet dieđut dan birra mo persovdnadieđut gieđahallojit
 TermsPrivacyTitle = Mo persovdnadieđut gieđahallojit?
 TermsRightsBody = Go skeŋket du báddemiid, de attát ii-eksklusiiva, royaltykeahtes liseanssa geavahit, vurket ja juogadit báddemiid sámi gielaid dutkamii ja giellateknologiija ovdánahttimii. Jus háliidat sihkkut báddemiid, de sáhtát dan dahkat juogo áppas, dahje dáhttut min sihkkut buot báddemiid mat leat čatnon du geavaheaddji-ID:i. Máŋges geavaheaddji-ID maid gávnnat dán áppas ja sáddes dieđu feedback@divvun.no čujuhussii.
-TermsRightsTitle = Vuoigatvuođat čatnon du hállamii
+TermsRightsTitle = Vuoigatvuođat čatnon du hállamii 
 TermsVoluntaryBody = Hállanskeŋken ja persovdnadieđuid guođđin barggat áibbas eaktodáhtolaččat.
 TermsVoluntaryTitle = Dušše jus ieš háliidat!
 ThemeFallbackAltText = Fáddá
 ThemesPageBody1Text = Váljjes fáttá man birra háliidat hupmat.
 ThemesPageBody2Text = Bálvalus láidesta du.
 ThemesPageEmptyText = Fáttát eai leat olamuttus
-ThemesPageItemsCount = { $count } bihtá
+ThemesPageItemsCount = { $count ->
+[0] Eai leat bihtát
+[1] Okta bihttá
+*[other] { $count } bihtá
+}
 ThemesPageNoValidThemesError = Eai lean gustovaš fáttát dán gielas. Válljes eará giela.
 ThemesPageTitleText = Máinnas gielat boahtteáigái – attes jienat šiellan!

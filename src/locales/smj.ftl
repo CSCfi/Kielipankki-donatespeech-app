@@ -11,23 +11,30 @@ DetailsIdentitySwitchedMessage = Æhppa rievddadij bájkálasj identitiehtav
 DetailsIdentitySwitchFailedMessage = Æhppa ittjij nagá identitiehtav rievddadit
 DetailsInfoTabTitle = Diedo
 DetailsPrivacyTitle = 
-DetailsRecordingsCancel = Cancel
-DetailsRecordingsClearSelection = Clear selection
-DetailsRecordingsDelete = Delete
-DetailsRecordingsDeleteConfirmBody = This will permanently delete { $count } recordings.
+DetailsRecordingsCancel = 
+DetailsRecordingsClearSelection = 
+DetailsRecordingsDelete = 
+DetailsRecordingsDeleteConfirmBody = { $count ->
+[one] Okta bádden jávká jus čađahat sihkkuma.
+*[other] { $count } báddema jávket jus čađahat sihkkuma.
+}
 DetailsRecordingsDeleteConfirmTitle = Delete selected recordings?
-DetailsRecordingsDeleteSelected = Delete selected ({ $count })
-DetailsRecordingsDeleting = Deleting...
-DetailsRecordingsEmpty = No recordings yet.
-DetailsRecordingsPlay = Play
-DetailsRecordingsPlayAriaLabel = Play recording { $name }
-DetailsRecordingsPlaybackFailed = Playback failed
-DetailsRecordingsPlaybackLoading = Loading...
-DetailsRecordingsPlaybackTapAgain = Tap play again
-DetailsRecordingsSelectAll = Select all
-DetailsRecordingsSelectAriaLabel = Select recording { $name }
-DetailsRecordingsStop = Stop
-DetailsRecordingsStopAriaLabel = Stop recording { $name }
+DetailsRecordingsDeleteSelected = { $count ->
+[0] Merke báddemiid maid háliidat sihkkut.
+[one] Sihko ovtta merkejuvvon báddema.
+*[other] Sihko { $count } merkejuvvon báddema.
+}
+DetailsRecordingsDeleting = 
+DetailsRecordingsEmpty = 
+DetailsRecordingsPlay = 
+DetailsRecordingsPlayAriaLabel = 
+DetailsRecordingsPlaybackFailed = 
+DetailsRecordingsPlaybackLoading = 
+DetailsRecordingsPlaybackTapAgain = 
+DetailsRecordingsSelectAll = 
+DetailsRecordingsSelectAriaLabel = 
+DetailsRecordingsStop = 
+DetailsRecordingsStopAriaLabel = 
 DetailsRecordingsTabTitle = Báddima
 DetailsRemoveBody = 
 DetailsRemoveButtonClickedTitle = 
@@ -100,6 +107,10 @@ ThemeFallbackAltText = Tiebmá
 ThemesPageBody1Text = Vállji tiemáv man birra sidá ságastit.
 ThemesPageBody2Text = Dån vijddábut lájddiduvá.
 ThemesPageEmptyText = E gávnnu tiemá
-ThemesPageItemsCount = { $count } tiema
+ThemesPageItemsCount = { $count ->
+[0] Eai leat bihtát
+[1] Okta bihttá
+*[other] { $count } bihtá
+}
 ThemesPageNoValidThemesError = E gávnnu tiemá dán giellaj, vállji ietjá gielav.
 ThemesPageTitleText = Håla gielat boahtteájge diehti - donierista jienat sjiellan!

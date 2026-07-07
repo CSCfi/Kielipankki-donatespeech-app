@@ -14,9 +14,26 @@ DetailsPrivacyTitle =
 DetailsRecordingsCancel = Cancel
 DetailsRecordingsClearSelection = Clear selection
 DetailsRecordingsDelete = Delete
-DetailsRecordingsDeleteConfirmBody = This will permanently delete { $count } recordings.
+DetailsRecordingsDeleteConfirmBody = { $count ->
+[1] Okta bádden jávká jus čađahat sihkkuma.
+[2] { $count } báddema jávket jus čađahat sihkkuma.
+[3] { $count } báddema jávket jus čađahat sihkkuma.
+[4] { $count } báddema jávket jus čađahat sihkkuma.
+[5] { $count } báddema jávket jus čađahat sihkkuma.
+[6] { $count } báddema jávket jus čađahat sihkkuma.
+*[other] { $count } báddema jávket jus čađahat sihkkuma.
+}
 DetailsRecordingsDeleteConfirmTitle = Delete selected recordings?
-DetailsRecordingsDeleteSelected = Delete selected ({ $count })
+DetailsRecordingsDeleteSelected = { $count ->
+[0] Merke báddemiid maid háliidat sihkkut.
+[1] Sihko ovtta merkejuvvon báddema.
+[2] Sihko { $count } merkejuvvon báddema.
+[3] Sihko { $count } merkejuvvon báddema.
+[4] Sihko { $count } merkejuvvon báddema.
+[5] Sihko { $count } merkejuvvon báddema.
+[6] Sihko { $count } merkejuvvon báddema.
+*[other] Sihko { $count } merkejuvvon báddema.
+}
 DetailsRecordingsDeleting = Deleting...
 DetailsRecordingsEmpty = No recordings yet.
 DetailsRecordingsPlay = Play
@@ -100,6 +117,15 @@ ThemeFallbackAltText = Aihe
 ThemesPageBody1Text = Valitse aihe, josta haluat puhua.
 ThemesPageBody2Text = Palvelu opastaa sinua eteenpäin.
 ThemesPageEmptyText = Aiheita ei ole saatavilla
-ThemesPageItemsCount = { $count } kpl
+ThemesPageItemsCount = { $count ->
+    [0] Ni õhtt bieʹǩǩ
+    [1] Õhtt bieʹǩǩ
+    [2] { $count } bieʹǩǩ
+    [3] { $count } bieʹǩǩ
+    [4] { $count } bieʹǩǩ
+    [5] { $count } bieʹǩǩ
+    [6] { $count } bieʹǩǩ
+    *[other] { $count } bieʹǩǩed
+}
 ThemesPageNoValidThemesError = Tälle kielelle ei löytynyt kelvollisia aiheita. Kokeile toista kieltä.
 ThemesPageTitleText = 

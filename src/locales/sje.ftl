@@ -14,9 +14,16 @@ DetailsPrivacyTitle =
 DetailsRecordingsCancel = Cancel
 DetailsRecordingsClearSelection = Clear selection
 DetailsRecordingsDelete = Delete
-DetailsRecordingsDeleteConfirmBody = This will permanently delete { $count } recordings.
+DetailsRecordingsDeleteConfirmBody = { $count ->
+[one] Okta bádden jávká jus čađahat sihkkuma.
+*[other] { $count } báddema jávket jus čađahat sihkkuma.
+}
 DetailsRecordingsDeleteConfirmTitle = Delete selected recordings?
-DetailsRecordingsDeleteSelected = Delete selected ({ $count })
+DetailsRecordingsDeleteSelected = { $count ->
+[0] Merke báddemiid maid háliidat sihkkut.
+[one] Sihko ovtta merkejuvvon báddema.
+*[other] Sihko { $count } merkejuvvon báddema.
+}
 DetailsRecordingsDeleting = Deleting...
 DetailsRecordingsEmpty = No recordings yet.
 DetailsRecordingsPlay = Play
@@ -46,7 +53,7 @@ LanguageLuleSami = Julevsámegielan
 LanguageNorthSami = Nuarrtasámegielan
 LanguageNorwegian = Norska (bokmål)
 LanguageNynorsk = Norska (nynorsk)
-LanguagePiteSami = Bisumsámegielan
+LanguagePiteSami = Bidumsámegielan
 LanguageSkoltSami = Skålltåsámegielan
 LanguageSouthSami = Urrjelsámegielan
 LanguageSwedish = Svenska
@@ -100,6 +107,10 @@ ThemeFallbackAltText = Tema
 ThemesPageBody1Text = Välj ett ämne du vill prata om.
 ThemesPageBody2Text = Tjänsten vägleder dig vidare.
 ThemesPageEmptyText = Inget tema tillgängligt
-ThemesPageItemsCount = element
+ThemesPageItemsCount = { $count ->
+    [0] Ingen elementer
+    [1] Ett element
+    *[other] { $count } elementer
+}
 ThemesPageNoValidThemesError = Inga giltiga teman var tillgängliga för detta språk. Försök med ett annat språk
 ThemesPageTitleText = Berätta en saga för språkets framtid, skänk din röst som gåva.

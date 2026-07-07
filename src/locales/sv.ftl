@@ -1,6 +1,6 @@
 AppTitle = 
 BackToThemesButtonText = Tillbaka till teman
-ChooseLanguageTitle = Välj språk
+ChooseLanguageTitle = Välj språk för donation
 ChooseOptionText = Välj ett alternativ:
 ContinueSchedule = Fortsätt
 DetailsButtonText = Mer information
@@ -14,11 +14,18 @@ DetailsPrivacyTitle =
 DetailsRecordingsCancel = 
 DetailsRecordingsClearSelection = 
 DetailsRecordingsDelete = 
-DetailsRecordingsDeleteConfirmBody = 
-DetailsRecordingsDeleteConfirmTitle = 
-DetailsRecordingsDeleteSelected = 
+DetailsRecordingsDeleteConfirmBody = { $count ->
+[one] 1 inspelning tas bort permanent om du fortsätter.
+*[other] { $count } inspelningar tas bort permanent om du fortsätter.
+}
+DetailsRecordingsDeleteConfirmTitle = Önskar du ta bort de markerade inspelningarna?
+DetailsRecordingsDeleteSelected = { $count ->
+[0] Välj inspelningar att ta bort.
+[one] Ta bort en vald inspelning.
+*[other] Ta bort { $count } valda inspelningar.
+}
 DetailsRecordingsDeleting = 
-DetailsRecordingsEmpty = 
+DetailsRecordingsEmpty = Ingen inspelningar än.
 DetailsRecordingsPlay = 
 DetailsRecordingsPlayAriaLabel = 
 DetailsRecordingsPlaybackFailed = 
@@ -92,7 +99,7 @@ TermsOwnershipBody1 =
 TermsOwnershipTitle = Vem?
 TermsPrivacyLink = Mer information om behandling av personuppgifter
 TermsPrivacyTitle = Hur behandlas personuppgifterna?
-TermsRightsBody = 
+TermsRightsBody = När du donerar ditt tal ger du en icke-exklusiv, royaltyfri licens att använda, lagra och kopiera dina inspelningar för forskning och utveckling av verktyg för samiska språk. Om du vill radera dina inspelningar kan du antingen göra det i inspelningsvyn här i appen, eller be oss radera de uppgifter som är kopplade till ditt användar-ID. Kopiera ditt användar-ID och skicka det till feedback@divvun.no så raderar vi dina uppgifter.
 TermsRightsTitle = Rättigheter kopplade till talet
 TermsVoluntaryBody = Att donera tal och lämna personuppgifter är helt frivilligt.
 TermsVoluntaryTitle = Helt frivilligt!
@@ -100,6 +107,10 @@ ThemeFallbackAltText = Tema
 ThemesPageBody1Text = Välj ett ämne du vill prata om.
 ThemesPageBody2Text = Tjänsten vägleder dig vidare.
 ThemesPageEmptyText = Inget tema tillgängligt
-ThemesPageItemsCount = element
+ThemesPageItemsCount = { $count ->
+    [0] Inga element
+    [1] Ett element
+    *[other] { $count } element
+}
 ThemesPageNoValidThemesError = Inga giltiga teman var tillgängliga för detta språk. Försök med ett annat språk
 ThemesPageTitleText = Berätta en saga för språkets framtid, skänk din röst som gåva.

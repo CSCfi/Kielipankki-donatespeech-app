@@ -14,9 +14,16 @@ DetailsPrivacyTitle =
 DetailsRecordingsCancel = Cancel
 DetailsRecordingsClearSelection = Clear selection
 DetailsRecordingsDelete = Delete
-DetailsRecordingsDeleteConfirmBody = This will permanently delete { $count } recordings.
+DetailsRecordingsDeleteConfirmBody = { $count ->
+[one] Okta bádden jávká jus čađahat sihkkuma.
+*[other] { $count } báddema jávket jus čađahat sihkkuma.
+}
 DetailsRecordingsDeleteConfirmTitle = Delete selected recordings?
-DetailsRecordingsDeleteSelected = Delete selected ({ $count })
+DetailsRecordingsDeleteSelected = { $count ->
+[0] Merke báddemiid maid háliidat sihkkut.
+[one] Sihko ovtta merkejuvvon báddema.
+*[other] Sihko { $count } merkejuvvon báddema.
+}
 DetailsRecordingsDeleting = Deleting...
 DetailsRecordingsEmpty = No recordings yet.
 DetailsRecordingsPlay = Play
@@ -100,6 +107,10 @@ ThemeFallbackAltText = Fáddá
 ThemesPageBody1Text = Valjii fáádá, mon pirrâ halijdah sárnuđ.
 ThemesPageBody2Text = Palvâlus läiđee tuu.
 ThemesPageEmptyText = Fáádáh iä kavnuu
-ThemesPageItemsCount = { $count } pittá
+ThemesPageItemsCount = { $count ->
+[0] Eai leat bihtát
+[1] Okta bihttá
+*[other] { $count } bihtá
+}
 ThemesPageNoValidThemesError = Taan kielâst iä kavnum rievtis fáádáh. Valjii eres kielâ.
 ThemesPageTitleText = 
