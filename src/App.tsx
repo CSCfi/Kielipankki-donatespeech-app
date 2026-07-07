@@ -6,6 +6,7 @@ import {
 } from "react-router-dom";
 import { useEffect, useState } from "react";
 import OnboardingPage from "./pages/OnboardingPage";
+import LanguageStartPage from "./pages/LanguageStartPage";
 import TermsPage from "./pages/TermsPage";
 import ThemesPage from "./pages/ThemesPage";
 import SchedulePage from "./pages/SchedulePage";
@@ -20,11 +21,17 @@ function App() {
   const [onboardingCompleted, setOnboardingCompleted] = useState<
     boolean | null
   >(null);
+  const [startScreenCompleted, setStartScreenCompleted] = useState<
+    boolean | null
+  >(null);
 
-  // Check if onboarding is completed
+  // Check first-run flags from local storage
   useEffect(() => {
-    const completed = localStorage.getItem("onboardingCompleted") === "true";
-    setOnboardingCompleted(completed);
+    const onboardingDone =
+      localStorage.getItem("onboardingCompleted") === "true";
+    const startDone = localStorage.getItem("languageStartCompleted") === "true";
+    setOnboardingCompleted(onboardingDone);
+    setStartScreenCompleted(startDone);
   }, []);
 
   // Fix any existing recordings that have test-client-id
@@ -45,7 +52,7 @@ function App() {
   }, []);
 
   // Show loading state while checking onboarding status
-  if (onboardingCompleted === null) {
+  if (onboardingCompleted === null || startScreenCompleted === null) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         Loading...
@@ -61,14 +68,43 @@ function App() {
           path="/"
           element={
             <Navigate
-              to={onboardingCompleted ? "/themes" : "/onboarding"}
+              to={
+                onboardingCompleted
+                  ? "/themes"
+                  : startScreenCompleted
+                    ? "/onboarding"
+                    : "/start-language"
+              }
               replace
             />
           }
         />
 
+        {/* One-time language start screen */}
+        <Route
+          path="/start-language"
+          element={
+            onboardingCompleted ? (
+              <Navigate to="/themes" replace />
+            ) : (
+              <LanguageStartPage
+                onLanguageChosen={() => setStartScreenCompleted(true)}
+              />
+            )
+          }
+        />
+
         {/* Onboarding flow */}
-        <Route path="/onboarding" element={<OnboardingPage />} />
+        <Route
+          path="/onboarding"
+          element={
+            startScreenCompleted ? (
+              <OnboardingPage />
+            ) : (
+              <Navigate to="/start-language" replace />
+            )
+          }
+        />
         <Route path="/terms" element={<TermsPage />} />
 
         {/* Themes page - main entry point after onboarding */}
