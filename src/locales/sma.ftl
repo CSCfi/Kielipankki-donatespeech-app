@@ -1,6 +1,6 @@
 AppTitle = 
 BackToThemesButtonText = Bååstede aamhtesidie
-ChooseLanguageTitle = Veeljh gïele
+ChooseLanguageTitle = 
 ChooseOptionText = Veeljh akte alternatijve
 ContinueSchedule = Jåerhkieh
 DetailsButtonText = Vielie bïevnesh

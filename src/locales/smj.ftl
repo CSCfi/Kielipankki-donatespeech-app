@@ -1,6 +1,6 @@
 AppTitle = Jiednasjiella
 BackToThemesButtonText = Ruoptus tiemájda
-ChooseLanguageTitle = Vállji gielav
+ChooseLanguageTitle = 
 ChooseOptionText = Vállji alternativjav:
 ContinueSchedule = Joarke
 DetailsButtonText = Ienep diedo
@@ -80,7 +80,7 @@ StartButtonText = Álge
 StartRecording = Báddi
 StopRecording = Låhpada báddimav
 TermsAccept = Dåhkkidav
-TermsAcceptBody = Gå diebttjista Dåhkkidav-boalov vuollelin de dåhkkida ævtojt hållamdonierimij. Jus illa ájn dævddám 18 jage, de dåhkkit duv oahttse ævtojt duv åvdås.
+TermsAcceptBody = Gå diebttjista Dåhkkidav-boalov vuollelin de dåhkkida ævtojt hållamdonierimij.
 TermsAdditionalContact = UiT Vuona arktalasj universitiehtta, Divvun
 TermsAdditionalEmail = feedback@divvun.no
 TermsAdditionalTitle = Ienep diedo

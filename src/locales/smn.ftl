@@ -1,6 +1,6 @@
 AppTitle = 
 BackToThemesButtonText = Maasâd fáádáid
-ChooseLanguageTitle = Valjii kielâ
+ChooseLanguageTitle = 
 ChooseOptionText = Valjii muulsâiävtu:
 ContinueSchedule = Juáđhi
 DetailsButtonText = Lasetiäđuh
@@ -80,7 +80,7 @@ StartButtonText = Aalgât
 StartRecording = Paddii
 StopRecording = Jooskâ paddim
 TermsAccept = Tuhhiittâm
-TermsAcceptBody = Ko teddilah Tuhhiittâm-puálu vuoluubel, tuhhiittah sárnumskeŋkkim iävtuid. Jis lah vuálá 18-ihásâš, te tuu huolâtteijee tuhhit iävtuid tuu peeleest.
+TermsAcceptBody = Ko teddilah Tuhhiittâm-puálu vuoluubel, tuhhiittah sárnumskeŋkkim iävtuid.
 TermsAdditionalContact = UiT, Taažâ arktâlâš ollâopâttâh, Divvun
 TermsAdditionalEmail = feedback@divvun.no
 TermsAdditionalTitle = Lasetiäđuh
