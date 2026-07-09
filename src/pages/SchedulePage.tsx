@@ -231,6 +231,13 @@ export default function SchedulePage() {
         setSaving(false);
       }
     } else {
+      // Pause any active video playback before starting recording.
+      document.querySelectorAll("video").forEach((video) => {
+        if (!video.paused) {
+          video.pause();
+        }
+      });
+
       // Start recording and transition to start then recording state
       transitionTo("start");
       try {
