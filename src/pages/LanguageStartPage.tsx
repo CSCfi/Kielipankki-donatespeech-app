@@ -4,28 +4,7 @@ import {
   type LanguageCode,
   useLocalization,
 } from "../contexts/LocalizationContext";
-
-type NativeLanguage =
-  | "Davvisámegiella"
-  | "Åarjelsaemiengïele"
-  | "Julevsámegiella"
-  | "Anarâškielâ"
-  | "Nuõrttsääʹmǩiõll"
-  | "Bidumsámegiella"
-  | "Ubmejesámiengiella";
-
-const FIRST_RUN_LANGUAGE_BY_NATIVE_LANGUAGE: Record<
-  NativeLanguage,
-  LanguageCode
-> = {
-  Davvisámegiella: "se",
-  Åarjelsaemiengïele: "sma",
-  Julevsámegiella: "smj",
-  Anarâškielâ: "smn",
-  Nuõrttsääʹmǩiõll: "sms",
-  Bidumsámegiella: "sje",
-  Ubmejesámiengiella: "sju",
-};
+import { LANGUAGE_BY_NATIVE_NAME } from "../utils/languageNames";
 
 interface LanguageStartPageProps {
   onLanguageChosen: () => void;
@@ -60,7 +39,7 @@ export default function LanguageStartPage({
         </h1>
 
         <div className="w-full max-w-sm grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {Object.entries(FIRST_RUN_LANGUAGE_BY_NATIVE_LANGUAGE).map(
+          {Object.entries(LANGUAGE_BY_NATIVE_NAME).map(
             ([nativeLanguage, languageCode]) => (
               <button
                 key={nativeLanguage}

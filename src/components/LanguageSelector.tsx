@@ -1,22 +1,19 @@
-import {
-  useLocalization,
-  SUPPORTED_LANGUAGES,
-} from "../contexts/LocalizationContext";
+import { useLocalization } from "../contexts/LocalizationContext";
 import type { LanguageCode } from "../contexts/LocalizationContext";
 import { useTranslation } from "../hooks/useTranslation";
 import { Globe } from "lucide-react";
-import { THEME_LANGUAGE_NAME_KEYS } from "../utils/themeLanguage";
+import { LANGUAGE_BY_NATIVE_NAME } from "../utils/languageNames";
 
-function getLanguageOptions(
-  getString: (id: string) => string,
-): Array<{ code: LanguageCode; displayName: string }> {
-  return Object.keys(SUPPORTED_LANGUAGES).map((code) => {
+function getLanguageOptions(): Array<{
+  code: LanguageCode;
+  displayName: string;
+}> {
+  return Object.entries(LANGUAGE_BY_NATIVE_NAME).map(([displayName, code]) => {
     const langCode = code as LanguageCode;
-    const nameKey = THEME_LANGUAGE_NAME_KEYS[langCode];
 
     return {
       code: langCode,
-      displayName: getString(nameKey),
+      displayName,
     };
   });
 }
@@ -24,7 +21,7 @@ function getLanguageOptions(
 export default function LanguageSelector() {
   const { currentLanguage, setLanguage } = useLocalization();
   const { getString } = useTranslation();
-  const languageOptions = getLanguageOptions(getString);
+  const languageOptions = getLanguageOptions();
 
   return (
     <div className="relative inline-flex items-center">
