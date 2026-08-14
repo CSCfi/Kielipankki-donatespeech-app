@@ -11,30 +11,23 @@ DetailsIdentitySwitchedMessage = Rievdâi páihálâš identiteetân.
 DetailsIdentitySwitchFailedMessage = Ij luhostum rievdâđ identiteet.
 DetailsInfoTabTitle = Tiäđuh
 DetailsPrivacyTitle = 
-DetailsRecordingsCancel = Cancel
-DetailsRecordingsClearSelection = Clear selection
-DetailsRecordingsDelete = Delete
-DetailsRecordingsDeleteConfirmBody = { $count ->
-[one] Okta bádden jávká jus čađahat sihkkuma.
-*[other] { $count } báddema jávket jus čađahat sihkkuma.
-}
-DetailsRecordingsDeleteConfirmTitle = Delete selected recordings?
-DetailsRecordingsDeleteSelected = { $count ->
-[0] Merke báddemiid maid háliidat sihkkut.
-[one] Sihko ovtta merkejuvvon báddema.
-*[other] Sihko { $count } merkejuvvon báddema.
-}
-DetailsRecordingsDeleting = Deleting...
-DetailsRecordingsEmpty = No recordings yet.
-DetailsRecordingsPlay = Play
-DetailsRecordingsPlayAriaLabel = Play recording { $name }
-DetailsRecordingsPlaybackFailed = Playback failed
-DetailsRecordingsPlaybackLoading = Loading...
-DetailsRecordingsPlaybackTapAgain = Tap play again
-DetailsRecordingsSelectAll = Select all
-DetailsRecordingsSelectAriaLabel = Select recording { $name }
-DetailsRecordingsStop = Stop
-DetailsRecordingsStopAriaLabel = Stop recording { $name }
+DetailsRecordingsCancel = 
+DetailsRecordingsClearSelection = 
+DetailsRecordingsDelete = 
+DetailsRecordingsDeleteConfirmBody = 
+DetailsRecordingsDeleteConfirmTitle = 
+DetailsRecordingsDeleteSelected = 
+DetailsRecordingsDeleting = 
+DetailsRecordingsEmpty = 
+DetailsRecordingsPlay = 
+DetailsRecordingsPlayAriaLabel = 
+DetailsRecordingsPlaybackFailed = 
+DetailsRecordingsPlaybackLoading = 
+DetailsRecordingsPlaybackTapAgain = 
+DetailsRecordingsSelectAll = 
+DetailsRecordingsSelectAriaLabel = 
+DetailsRecordingsStop = 
+DetailsRecordingsStopAriaLabel = 
 DetailsRecordingsTabTitle = 
 DetailsRemoveBody = 
 DetailsRemoveButtonClickedTitle = 
@@ -107,10 +100,6 @@ ThemeFallbackAltText = Fáddá
 ThemesPageBody1Text = Valjii fáádá, mon pirrâ halijdah sárnuđ.
 ThemesPageBody2Text = Palvâlus läiđee tuu.
 ThemesPageEmptyText = Fáádáh iä kavnuu
-ThemesPageItemsCount = { $count ->
-[0] Eai leat bihtát
-[1] Okta bihttá
-*[other] { $count } bihtá
-}
+ThemesPageItemsCount = 
 ThemesPageNoValidThemesError = Taan kielâst iä kavnum rievtis fáádáh. Valjii eres kielâ.
 ThemesPageTitleText = 

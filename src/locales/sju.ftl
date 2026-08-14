@@ -1,116 +1,116 @@
 AppTitle = 
-BackToThemesButtonText = Tillbaka till teman
-ChooseLanguageTitle = Välj språk för donation
-ChooseOptionText = Välj ett alternativ:
-ContinueSchedule = Fortsätt
-DetailsButtonText = Mer information
-DetailsIdentityCreatedMessage = Skapade en ny lokal anonym identitet
-DetailsIdentityEmailInvalidMessage = Skriv in en giltig e-postadress
-DetailsIdentityEmailLinkedMessage = E-postadressen har kopplats till ett lokalt anonymt ID.
-DetailsIdentitySwitchedMessage = Bytte lokal profil
-DetailsIdentitySwitchFailedMessage = Kunde inte byta profil
-DetailsInfoTabTitle = Info
-DetailsPrivacyTitle = 
-DetailsRecordingsCancel = Cancel
-DetailsRecordingsClearSelection = Clear selection
-DetailsRecordingsDelete = Delete
-DetailsRecordingsDeleteConfirmBody = { $count ->
-[one] Okta bádden jávká jus čađahat sihkkuma.
-*[other] { $count } báddema jávket jus čađahat sihkkuma.
+BackToThemesButtonText = Rupttije tiäbmije Ska det vara plur.?
+ChooseLanguageTitle = Välljh vaddiemegiälub
+ChooseOptionText = Välljh alternatïjvub:
+ContinueSchedule = Jårkieh!
+DetailsButtonText = Jiänabe diedietiemmie
+DetailsIdentityCreatedMessage = Urra bájkáladtje tjiäguos identitiähtub dahkkij
+DetailsIdentityEmailInvalidMessage = Tjálieh riekties e-påstub
+DetailsIdentityEmailLinkedMessage = E-påssta leä såpkkame bájkáladtje tjiäguos identitiähtije
+DetailsIdentitySwitchedMessage = Målsuoj bájkáladtje identitiähtub
+DetailsIdentitySwitchFailedMessage = Idtjij máhtieh identitiähtub målssuot
+DetailsInfoTabTitle = Diedietiemmie
+DetailsPrivacyTitle = Persuvnnasuajjá
+DetailsRecordingsCancel = Bürkkh
+DetailsRecordingsClearSelection = Sïhkkuoh bájnniemijde 
+DetailsRecordingsDelete = Sïhkkuoh  
+DetailsRecordingsDeleteConfirmBody = { $count -> 
+[one] 1 bäddeme gåhta ïhkkát jüs jårkáh.  
+*[other] { $count } bäddemijde gåhta ïhkkát jüs jårkáh.  
 }
-DetailsRecordingsDeleteConfirmTitle = Delete selected recordings?
-DetailsRecordingsDeleteSelected = { $count ->
-[0] Merke báddemiid maid háliidat sihkkut.
-[one] Sihko ovtta merkejuvvon báddema.
-*[other] Sihko { $count } merkejuvvon báddema.
+DetailsRecordingsDeleteConfirmTitle = Sïjdh sïhkkuot bájnniemij bäddemijde?
+DetailsRecordingsDeleteSelected = { $count -> 
+[0] Välljh bäddemijde sïhkkuot …
+[one] sïhkkuoh merkkij bäddemub. 
+*[other] Sïhkkuoh { $count } merkkij bäddemijde. 
 }
-DetailsRecordingsDeleting = Deleting...
-DetailsRecordingsEmpty = No recordings yet.
-DetailsRecordingsPlay = Play
-DetailsRecordingsPlayAriaLabel = Play recording { $name }
-DetailsRecordingsPlaybackFailed = Playback failed
-DetailsRecordingsPlaybackLoading = Loading...
-DetailsRecordingsPlaybackTapAgain = Tap play again
-DetailsRecordingsSelectAll = Select all
-DetailsRecordingsSelectAriaLabel = Select recording { $name }
-DetailsRecordingsStop = Stop
-DetailsRecordingsStopAriaLabel = Stop recording { $name }
+DetailsRecordingsDeleting = Leä sïhkkuominne...
+DetailsRecordingsEmpty = Ij gåvnnh bäddemh eŋŋe 
+DetailsRecordingsPlay = Álgieh
+DetailsRecordingsPlayAriaLabel = Álgieh bäddet
+DetailsRecordingsPlaybackFailed = 
+DetailsRecordingsPlaybackLoading = 
+DetailsRecordingsPlaybackTapAgain = 
+DetailsRecordingsSelectAll = 
+DetailsRecordingsSelectAriaLabel = 
+DetailsRecordingsStop = 
+DetailsRecordingsStopAriaLabel = 
 DetailsRecordingsTabTitle = 
 DetailsRemoveBody = 
 DetailsRemoveButtonClickedTitle = 
 DetailsRemoveButtonTitle = 
 DetailsRemoveTitle = 
-DonatedLabelText = Du har donerat
-DonateMoreButtonText = Donera mer
-ExitButtonText = Avsluta
-InviteFriendButtonText = Tipsa en vän
-InviteFriendNewbieTemplate = Jag har just donerat tal. Donera du också! #hashtag https://jietnašiella.org
-InviteFriendTemplate = Jag donerade { $param0 } minuter av min röst. Donera du också! #hashtag https://jietnašiella.org
-InviteFriendTitle = Tipsa en vän
-LanguageFinnish = Finska
+DonatedLabelText = Dådna leäh hållamub vaddáme
+DonateMoreButtonText = Vaddieh jiänabub
+ExitButtonText = Hiejtietit
+InviteFriendButtonText = Subtsasth viänagisse
+InviteFriendNewbieTemplate = Leäb ádtjak hållamub vaddame. Vaddieh áj! #hashtag https://jietnašiella.org
+InviteFriendTemplate = Leäb vaddame { $param0 } mïnuvtijde jïjtjana jiänaste. Vaddieh áj! #hashtag https://jietnašiella.org
+InviteFriendTitle = Subtsasth viänagisse
+LanguageFinnish = Suamangiälla
 LanguageInariSami = Ánársámien
 LanguageLuleSami = Julevsámien
 LanguageNorthSami = Nuarttasámien
-LanguageNorwegian = Norska (bokmål)
-LanguageNynorsk = Norska (nynorsk)
+LanguageNorwegian = Dáruongiälla (girjjiegiälla)
+LanguageNynorsk = Dáruongiälla (Urra dáruongiälla)
 LanguagePiteSami = Byöhđamesámien
 LanguageSkoltSami = Luvlliesámien
 LanguageSouthSami = Ürjjelsámien
-LanguageSwedish = Svenska
+LanguageSwedish = Dáruongiälla 
 LanguageUmeSami = Ubmejesámien
-OnboardingBody = Donera några minuter av din röst. Det hjälper språkforskare att forska om och utveckla verktyg för samiska språk.
-OnboardingCTA = 
-OnboardingFeature1Body = Tjänsten visar dig vägen vidare.
-OnboardingFeature1Title = Välj ett ämne du vill prata om
-OnboardingFeature2Body = Kommentera innehållet på ditt eget modersmål.
-OnboardingFeature2Title = Spela in
-OnboardingFeature3Body = Du kan stoppa eller hoppa över när som helst.
-OnboardingFeature3Title = Frivilligt deltagande
-OnboardingTitle = Din röst utvecklar språkteknologi
+OnboardingBody = Vaddieh muvtieme mïnuvtijde jïjtjat jiänaste. Die giällauhttsadïjjájde viehkiete uhttsadh jah giällariäjruojde uvdiedh sámien giälij uvdaste.
+OnboardingCTA = Amma sïjdub seäbrrat!
+OnboardingFeature1Body = Deävnnuo vuösiete duv uvddije.
+OnboardingFeature1Title = Välljh ábnasub man bïjrra sïjdh nålggasit
+OnboardingFeature2Body = Målgieth sijsadnadassub jïjtjat iedniengiälane.
+OnboardingFeature2Title = Bäddh amma die
+OnboardingFeature3Body = Dådna máhtáh stägget jalla jårkkiet gåssie sïjdh.
+OnboardingFeature3Title = Ådtjuoh jïjtja mierriedit jüs sïjdh seäbrrat.
+OnboardingTitle = Duv jiänna giällateknologïjjub uvdiede
 PrivacyPolicyUrl = 
-RecordingApproachingLimitMessage = Maximal inspelningstid närmar sig. Du har ungefär en minut kvar.
-RecordingFinishTitle = Bra berättat, tack så mycket!
-RecordingSaveFailedError = Kunde inte spara inspelning
-RecordingStoppedLimitMessage = Maximal inspelningstid har uppnåtts och inspelningen stoppades automatiskt. Tack för donationen!
-RecordingStoppedLimitTitle = Inspelning avbruten
+RecordingApproachingLimitMessage = Bäddememierrie vargij nåhkká. Duvsnie leä mierrie aktta mïnuvtta ájmuone.
+RecordingFinishTitle = Heven subtsastamme, gïjtuov!
+RecordingSaveFailedError = Kunde inte spara inspelning. Idtjij máhtieh bäddemub spårrat
+RecordingStoppedLimitMessage = Bäddememierrie leä nåhkkame jah bäddeme nuv nåhkká. Gïjttuo vaddasen uvdaste!
+RecordingStoppedLimitTitle = Bäddeme leä bürkkeme.
 RecordingUploadStatusNotUploaded = 
 RecordingUploadStatusUploaded = 
-ScheduleStartFallbackTitle = Redo att starta
-StartButtonText = Sätt igång
-StartRecording = Spela in
-StopRecording = Stoppa inspelning
-TermsAccept = Jag godkänner
-TermsAcceptBody = Genom att trycka på knappen Jag godkänner nedan godkänner jag villkoren ovan för taldonation.
-TermsAdditionalContact = UiT, Norges arktiske universitet, Divvun
-TermsAdditionalEmail = 
-TermsAdditionalTitle = Mer information
-TermsAdditionalWebsite = Kampanjens webbplats:
+ScheduleStartFallbackTitle = Gárvies álggiet.
+StartButtonText = Álgieh die!
+StartRecording = Bäddh amma die.
+StopRecording = Stäggh bäddemub
+TermsAccept = Månna dühkketub
+TermsAcceptBody = Jüs diäddáh båluob månna dühkketub vuölliene hållamevaddiemen iäktuojde (eäkttuo kt-villkor) bijjiene dühkketub.
+TermsAdditionalContact = UiT, Norges arktiske universitet, Divvun. UiT, Nürjjen árktalatje universitiähtta, Divvun. 
+TermsAdditionalEmail = feedback@divvun.no
+TermsAdditionalTitle = Jiänabe diedietiemmie
+TermsAdditionalWebsite = Kampánjan interniähttabiellie
 TermsAdditionalWebsiteLink = 
 TermsAdditionalWebsiteUrl = 
-TermsAppropriateUseBody = Denna applikation är inte avsedd för delad användning. Alla donatorer måste använda sin egen enhet när de donerar.
-TermsAppropriateUseTitle = Användning av applikationen
+TermsAppropriateUseBody = Dáhta applikasjuvnna ij galgh juagaduvvat. Gájkh tjuavvarh bruvkkat jïjtjasa åssie gåssie hållamub vaddá.
+TermsAppropriateUseTitle = Applikasjuvnan bruvkkame.
 TermsGeneralBody = 
-TermsGeneralLink = Mer information om kampanjen
-TermsGeneralTitle = Användarvillkor
+TermsGeneralLink = Jiänabe diedietiemmie kampánjan bïjrra.
+TermsGeneralTitle = Bruvkkamereäkttuo
 TermsGeneralUrl = 
-TermsHelloBody = Läs först denna grundläggande information om projektet. Därefter kan du välja ett ämne som intresserar dig och donera ditt tal.
-TermsHelloTitle = Tack för att du kom.
+TermsHelloBody = Luhkkh vuastak vuađđuodiedietiemmie prosjiäktan bïjrra. Miŋŋiele máhtáh ábnasub duv lyjkkamen mehte välljet jah hållamub vaddiet.
+TermsHelloTitle = Gïjttuo dådna bühth.
 TermsOwnershipBody1 = 
-TermsOwnershipTitle = Vem?
-TermsPrivacyLink = Mer information om behandling av personuppgifter
-TermsPrivacyTitle = Hur behandlas personuppgifterna?
+TermsOwnershipTitle = Giä?
+TermsPrivacyLink = Jiänabe diedietiemmie persuvnnadiedduoj bïjrra.
+TermsPrivacyTitle = Gukttie persuvnnadiedduojde bruvkkije.
 TermsRightsBody = 
-TermsRightsTitle = Rättigheter kopplade till talet
-TermsVoluntaryBody = Att donera tal och lämna personuppgifter är helt frivilligt.
-TermsVoluntaryTitle = Helt frivilligt!
-ThemeFallbackAltText = Tema
-ThemesPageBody1Text = Välj ett ämne du vill prata om.
-ThemesPageBody2Text = Tjänsten vägleder dig vidare.
-ThemesPageEmptyText = Inget tema tillgängligt
-ThemesPageItemsCount = { $count ->
-    [0] Ingen elementer
-    [1] Ett element
-    *[other] { $count } elementer
+TermsRightsTitle = Riäktah duv hållamisse.
+TermsVoluntaryBody = Hållamub jah persuvnnadiedduojde leä amma frïjja láhppiet. 
+TermsVoluntaryTitle = Amma frïjja väljjet!
+ThemeFallbackAltText = Tiäbma
+ThemesPageBody1Text = Välljh ábnasub man bïjrra sïjdh nålggasit. 
+ThemesPageBody2Text = Deävnnuo bahkkade duv uvddije.
+ThemesPageEmptyText = Ij gåvnh tiäbma
+ThemesPageItemsCount = { $count -> 
+[0] ij lj nán beähkkie 
+[1] Aktta beähkkie 
+*[other] { $count } beähkkie 
 }
-ThemesPageNoValidThemesError = Inga giltiga teman var tillgängliga för detta språk. Försök med ett annat språk
-ThemesPageTitleText = Berätta en saga för språkets framtid, skänk din röst som gåva.
+ThemesPageNoValidThemesError = Ij gåvnh tiäbma dán giälan uvdaste. Väljjh jiätjá giälub.
+ThemesPageTitleText = Subtsasth subtsasub giälan båhtieje ájgien uvdaste, vaddieh jïjtjat jiänub vaddasisne.

@@ -1,6 +1,6 @@
 AppTitle = Jiednasjiella
 BackToThemesButtonText = Ruoptus tiemájda
-ChooseLanguageTitle = 
+ChooseLanguageTitle = Vállji donierimgielav
 ChooseOptionText = Vállji alternativjav:
 ContinueSchedule = Joarke
 DetailsButtonText = Ienep diedo
@@ -10,36 +10,36 @@ DetailsIdentityEmailLinkedMessage = E-poassta tjanáduváj bájkálasj anaonijma
 DetailsIdentitySwitchedMessage = Æhppa rievddadij bájkálasj identitiehtav
 DetailsIdentitySwitchFailedMessage = Æhppa ittjij nagá identitiehtav rievddadit
 DetailsInfoTabTitle = Diedo
-DetailsPrivacyTitle = 
-DetailsRecordingsCancel = 
-DetailsRecordingsClearSelection = 
-DetailsRecordingsDelete = 
+DetailsPrivacyTitle = Persåvnnåsuodjalibme
+DetailsRecordingsCancel = Hiejteda
+DetailsRecordingsClearSelection = Sihko mierkkimijt
+DetailsRecordingsDelete = Sihko
 DetailsRecordingsDeleteConfirmBody = { $count ->
-[one] Okta bádden jávká jus čađahat sihkkuma.
-*[other] { $count } báddema jávket jus čađahat sihkkuma.
+[one] Akta báddim gádoduvvá jus tjadáda sihkkomav.
+*[other] { $count } báddima gádoduvvi jus tjadáda sihkkomav.
 }
-DetailsRecordingsDeleteConfirmTitle = Delete selected recordings?
+DetailsRecordingsDeleteConfirmTitle = Sidá gus sihkkot mierkkidum baddimijt?
 DetailsRecordingsDeleteSelected = { $count ->
-[0] Merke báddemiid maid háliidat sihkkut.
-[one] Sihko ovtta merkejuvvon báddema.
-*[other] Sihko { $count } merkejuvvon báddema.
+[0] Mierkki báddimijt majt sidá sihkkot.
+[one] Sihko avtav mierkkidum báddimav.
+*[other] Sihko { $count } mierkkidum báddima.
 }
-DetailsRecordingsDeleting = 
-DetailsRecordingsEmpty = 
-DetailsRecordingsPlay = 
-DetailsRecordingsPlayAriaLabel = 
-DetailsRecordingsPlaybackFailed = 
-DetailsRecordingsPlaybackLoading = 
-DetailsRecordingsPlaybackTapAgain = 
-DetailsRecordingsSelectAll = 
-DetailsRecordingsSelectAriaLabel = 
-DetailsRecordingsStop = 
-DetailsRecordingsStopAriaLabel = 
+DetailsRecordingsDeleting = Sihkkomin...
+DetailsRecordingsEmpty = E gávnnu báddima.
+DetailsRecordingsPlay = Gulldala
+DetailsRecordingsPlayAriaLabel = Gulldala { $name }
+DetailsRecordingsPlaybackFailed = Gulldalibme boarkkiduváj
+DetailsRecordingsPlaybackLoading = Viedtjamin...
+DetailsRecordingsPlaybackTapAgain = Joarke gulldalimev
+DetailsRecordingsSelectAll = Mierkki gájkka
+DetailsRecordingsSelectAriaLabel = Mierkki { $name }
+DetailsRecordingsStop = Ganugahte
+DetailsRecordingsStopAriaLabel = Ganugahte { $name }
 DetailsRecordingsTabTitle = Báddima
-DetailsRemoveBody = 
-DetailsRemoveButtonClickedTitle = 
-DetailsRemoveButtonTitle = 
-DetailsRemoveTitle = 
+DetailsRemoveBody = Besa iesj sihkkot báddimijt báddimlistas dán ehpan, jali de máhtá mijáv gåhttjot báddimijt sihkkot. Rája epåstav feedback@divvun.no:j ja laseda addne-ID:av majt dánna vuollelin vuojá epoasstaj. 
+DetailsRemoveButtonClickedTitle = Moatteduvvam
+DetailsRemoveButtonTitle = Moatteda addne-ID:av
+DetailsRemoveTitle = Sihko dáhtájt
 DonatedLabelText = Dån la dal hållamav donierim
 DonateMoreButtonText = Donierista ájn ienep hållamav
 ExitButtonText = Låhpada
@@ -57,7 +57,7 @@ LanguagePiteSami = Bidumsámegiella
 LanguageSkoltSami = Gålldåsámegiella
 LanguageSouthSami = Oarjjelsámegiella
 LanguageSwedish = Svierigadárogiella
-LanguageUmeSami = Ubbmemsámegiell
+LanguageUmeSami = Ubbmemsámegiella
 OnboardingBody = Donierista muhtem minuhta ietjat hållamis. Dat la riek ávkálasj gielladutkijda, bessi guoradallat sáme gielajt ja åvddånahttet ræjdojt.
 OnboardingCTA = Sidáv sæbrrat!
 OnboardingFeature1Body = Dån vijddábut lájddiduvá.
@@ -89,7 +89,7 @@ TermsAdditionalWebsiteLink = jietnašiella.org
 TermsAdditionalWebsiteUrl = https://jietnašiella.org
 TermsAppropriateUseBody = Æhppa ij galga juogeduvvat ienep ulmutjijs. Gájka gudi sihti hållamav donierit hæhttuji ietjasa rustigav dasi adnet.
 TermsAppropriateUseTitle = Ehpav adnet
-TermsGeneralBody = 
+TermsGeneralBody = Gå dáv ehpav aná, de dåhkkida jut jiednabáddima aneduvvi sáme gielaj dutkamij ja giellateknologijja åvddånahttemij. Dån válllji diedon ållu iesj jus sidá dási sæbrrat, ja besa diedon guodet tiemájt jali hiejtedit báddimijt ietjat miela milta. 
 TermsGeneralLink = Ienep diedo dán kampánja birra
 TermsGeneralTitle = Addneævto
 TermsGeneralUrl = https://jietnašiella.org
@@ -99,7 +99,7 @@ TermsOwnershipBody1 = This project is operated by UiT The Arctic University of N
 TermsOwnershipTitle = Gut?
 TermsPrivacyLink = Ienep diedo dan birra gåk persåvnnådiedo giehtadaláduvvi
 TermsPrivacyTitle = Gåktu giehtadaláduvvi persåvnnådiedo?
-TermsRightsBody = By donating your recordings, you grant UiT The Arctic University of Norway and its research partners a non-exclusive, royalty-free licence to use, store, and share the recordings for language research and language technology development. You may request deletion of all your recordings at any time by contacting us at feedback@divvun.no.
+TermsRightsBody = Gå donieri ietjat hållamav de miededa iehpeekslusijva ja royaltydak lisænssaj anátjit ja vuorkkitjit duv báddimijt, váj dá máhtti aneduvvat dutkamij ja åvddånahtátjit ræjdojt sáme gielajda. Jus sidá ietjat báddimijt sihkkot de máhtá dáv juogu dahkat ehpan, jali de máhtá mijáv gåhttjot báddimijt sihkkot duv åvdås. Moatteda addne-ID:av ja rája dav feedback@divvun.no:j, de sihkkop báddimijt duv åvdås. 
 TermsRightsTitle = Rievtesvuoda duv hållamij
 TermsVoluntaryBody = Hållamsállim ja persåvnnådiedoj guodem la ållu ietjat duogen.
 TermsVoluntaryTitle = Dåssju jus iesj sidá!
@@ -108,9 +108,9 @@ ThemesPageBody1Text = Vállji tiemáv man birra sidá ságastit.
 ThemesPageBody2Text = Dån vijddábut lájddiduvá.
 ThemesPageEmptyText = E gávnnu tiemá
 ThemesPageItemsCount = { $count ->
-[0] Eai leat bihtát
-[1] Okta bihttá
-*[other] { $count } bihtá
+[0] Ælla báddima
+[1] Akta baddim
+*[other] { $count }báddima
 }
 ThemesPageNoValidThemesError = E gávnnu tiemá dán giellaj, vállji ietjá gielav.
 ThemesPageTitleText = Håla gielat boahtteájge diehti - donierista jienat sjiellan!
