@@ -166,6 +166,18 @@ localStorage.removeItem("onboardingCompleted");
 
 Then refresh the app (F5 or Cmd+R).
 
+### Resetting the Chosen Language
+
+To show the initial language switcher again, remove the stored language and
+first-run flag in the browser DevTools console:
+
+```javascript
+localStorage.removeItem("language");
+localStorage.removeItem("languageStartCompleted");
+```
+
+Then restart the app.
+
 ### Testing Language Switching
 
 The app supports 9 languages. Language preference is stored in localStorage and
