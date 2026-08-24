@@ -64,15 +64,6 @@ export function TermsContent({ getString }: TermsContentProps) {
       ),
     },
     {
-      id: "rights",
-      title: getString("TermsRightsTitle"),
-      content: (
-        <p className="text-[15px] text-muted-foreground whitespace-pre-line leading-relaxed">
-          {getString("TermsRightsBody")}
-        </p>
-      ),
-    },
-    {
       id: "appropriate",
       title: getString("TermsAppropriateUseTitle"),
       content: (
