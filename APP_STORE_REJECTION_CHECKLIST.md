@@ -93,15 +93,21 @@ for sign-off rather than being published unilaterally.
 - [ ] This content lives on the external site (`jietnašiella.org`), not in
       this repo — coordinate with whoever maintains that site.
 
-### 3. Add explicit, specific consent in-app
+### 3. Add explicit, specific consent in-app — ✅ done (pending translations)
 
-- [ ] Replace (or supplement) the single blanket "Accept" button on the
-      Terms screen (`src/pages/TermsPage.tsx`, `TermsAcceptSection.tsx`)
-      with a separate, explicit affirmation naming the specific data use
-      (e.g. "my voice recording and metadata will be used to build/train
-      language technology for [named recipient]"), so permission is
-      obtained for that specific use rather than bundled into general
-      terms acceptance.
+- [x] The data-use disclosure (`TermsRightsBody`) now renders as an
+      always-visible notice (`TermsDataUseNotice.tsx`) instead of a
+      collapsed accordion item a user could skip. The "Accept" button
+      (`TermsAcceptSection.tsx`) is disabled until a required checkbox is
+      checked, labeled with the `TermsAcceptBody` string (existed in every
+      locale, was previously unused/dead). `TermsPage.tsx` also now records
+      `termsAcceptedAt` alongside the existing `onboardingCompleted` flag.
+      Verified in-browser: button disabled → checkbox checked → button
+      enabled → accept → lands on `/themes` with both localStorage values
+      set.
+- [ ] `TermsAcceptBody` is a verbatim copy of the Finnish text in `sms.ftl`
+      (translation bug, not blank) — worth fixing whenever the Sámi
+      translation pass happens (see item 4).
 
 ### 4. Fix broken/missing legal content in the app (in progress)
 
