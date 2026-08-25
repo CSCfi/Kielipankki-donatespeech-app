@@ -17,28 +17,29 @@ export function TermsContent({ getString }: TermsContentProps) {
 
   const accordionItems = [
     {
-      id: "general",
-      title: getString("TermsGeneralTitle"),
+      id: "usage",
+      title: getString("TermsRightsTitle"),
       content: (
-        <>
-          <p className="text-[15px] text-muted-foreground whitespace-pre-line mb-3 leading-relaxed">
-            {getString("TermsGeneralBody")}
-          </p>
-          <button
-            onClick={() => openLink(getString("TermsGeneralUrl"))}
-            className="text-primary hover:underline text-sm"
-          >
-            {getString("TermsGeneralLink")}
-          </button>
-        </>
+        <p className="text-[15px] text-muted-foreground whitespace-pre-line leading-relaxed">
+          {getString("TermsRightsBody")}
+        </p>
       ),
     },
     {
-      id: "ownership",
-      title: getString("TermsOwnershipTitle"),
+      id: "sharing",
+      title: getString("TermsSharingTitle"),
       content: (
-        <p className="text-[15px] text-muted-foreground leading-relaxed">
-          {getString("TermsOwnershipBody1")}
+        <p className="text-[15px] text-muted-foreground whitespace-pre-line leading-relaxed">
+          {getString("TermsSharingBody")}
+        </p>
+      ),
+    },
+    {
+      id: "deletion",
+      title: getString("TermsDeletionTitle"),
+      content: (
+        <p className="text-[15px] text-muted-foreground whitespace-pre-line leading-relaxed">
+          {getString("TermsDeletionBody")}
         </p>
       ),
     },

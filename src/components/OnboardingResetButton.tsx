@@ -23,6 +23,8 @@ export function OnboardingResetButton() {
 
   const handleReset = () => {
     localStorage.removeItem("onboardingCompleted");
+    localStorage.removeItem("languageStartCompleted");
+    localStorage.removeItem("language");
     navigate("/", { replace: true });
   };
 

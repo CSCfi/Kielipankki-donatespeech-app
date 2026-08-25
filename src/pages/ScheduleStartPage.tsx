@@ -11,6 +11,7 @@ import { ScheduleStartSummary } from "../components/ScheduleStartSummary";
 import { ScheduleStartActions } from "../components/ScheduleStartActions";
 import { ScheduleLoadingState } from "../components/ScheduleLoadingState";
 import { ScheduleErrorState } from "../components/ScheduleErrorState";
+import { RecordingConsentModal } from "../components/RecordingConsentModal";
 import { getMediaUrl } from "../utils/mediaUrl";
 import {
   appendSearch,
@@ -34,15 +35,37 @@ export default function ScheduleStartPage() {
     noItemsError: getString("SchedulePageNoItemsError"),
   });
 
+  const [showRecordingConsent, setShowRecordingConsent] = useState(false);
+
+  const goToSchedule = () => {
+    if (!scheduleId) return;
+    navigate(appendSearch(`/schedule/${scheduleId}`, location.search));
+  };
+
   const handleStart = () => {
     if (!schedule || !scheduleId) return;
 
-    // Navigate to the schedule page to begin
-    navigate(appendSearch(`/schedule/${scheduleId}`, location.search));
+    if (localStorage.getItem("recordingConsentGiven") === "true") {
+      goToSchedule();
+      return;
+    }
+
+    setShowRecordingConsent(true);
   };
 
   const handleBack = () => {
     navigate(getThemesPath(requestedLanguage));
+  };
+
+  const handleConsentAllow = () => {
+    localStorage.setItem("recordingConsentGiven", "true");
+    setShowRecordingConsent(false);
+    goToSchedule();
+  };
+
+  const handleConsentDecline = () => {
+    setShowRecordingConsent(false);
+    handleBack();
   };
 
   const startTitle = schedule?.start?.title
@@ -117,6 +140,17 @@ export default function ScheduleStartPage() {
         onStart={handleStart}
         startLabel={getString("StartButtonText")}
       />
+
+      {showRecordingConsent && (
+        <RecordingConsentModal
+          title={getString("RecordingConsentTitle")}
+          body={getString("RecordingConsentBody")}
+          allowLabel={getString("RecordingConsentAllow")}
+          declineLabel={getString("RecordingConsentDecline")}
+          onAllow={handleConsentAllow}
+          onDecline={handleConsentDecline}
+        />
+      )}
     </div>
   );
 }

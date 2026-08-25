@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "../hooks/useTranslation";
 import { TermsWelcome } from "../components/TermsWelcome";
-import { TermsDataUseNotice } from "../components/TermsDataUseNotice";
 import { TermsContent } from "../components/TermsContent";
 import { TermsAcceptSection } from "../components/TermsAcceptSection";
 
@@ -25,11 +24,6 @@ export default function TermsPage() {
         <TermsWelcome
           title={getString("TermsHelloTitle")}
           body={getString("TermsHelloBody")}
-        />
-
-        <TermsDataUseNotice
-          title={getString("TermsRightsTitle")}
-          body={getString("TermsRightsBody")}
         />
 
         <TermsContent getString={getString} />
