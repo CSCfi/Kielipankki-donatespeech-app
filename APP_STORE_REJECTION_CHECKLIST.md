@@ -93,21 +93,58 @@ for sign-off rather than being published unilaterally.
 - [ ] This content lives on the external site (`jietnašiella.org`), not in
       this repo — coordinate with whoever maintains that site.
 
-### 3. Add explicit, specific consent in-app — ✅ done (pending translations)
+### 3. Add explicit, specific consent — ✅ done (pending translations)
 
-- [x] The data-use disclosure (`TermsRightsBody`) now renders as an
-      always-visible notice (`TermsDataUseNotice.tsx`) instead of a
-      collapsed accordion item a user could skip. The "Accept" button
-      (`TermsAcceptSection.tsx`) is disabled until a required checkbox is
-      checked, labeled with the `TermsAcceptBody` string (existed in every
-      locale, was previously unused/dead). `TermsPage.tsx` also now records
-      `termsAcceptedAt` alongside the existing `onboardingCompleted` flag.
-      Verified in-browser: button disabled → checkbox checked → button
-      enabled → accept → lands on `/themes` with both localStorage values
-      set.
+Revised twice from the first pass (an always-visible fixed notice + a
+one-time onboarding checkbox). Re-reading Apple's actual rejection text,
+their ask splits into two distinct things, and the final design addresses
+each separately:
+
+- **Clear disclosure** (5.1.1(i)) — the onboarding Terms accordion
+  (`TermsContent.tsx`) was restructured so every fact from the old wall-of-
+  text notice has its own clearly titled item, with nothing stated twice:
+  **"How your recording is used"** (recipient UiT/Divvun, ML-speech-tech
+  purpose, explicit not-for-LLM-training/not-shared-with-third-party-AI
+  carve-out), **"Sharing with other organisations"** (the bounded future-
+  sharing wording), **"How to delete your data"** (previously buried at the
+  end of the wall of text, now its own section). Dropped "Terms of use" and
+  "Who?" entirely — both fully subsumed by the new items and were restating
+  the same facts more vaguely (see the redundancy audit this branch did).
+  The old always-visible `TermsDataUseNotice.tsx` was removed — Apple's
+  rejection never actually required the disclosure to be non-collapsible;
+  that was our own defensive inference, and it's superseded by the point
+  below anyway. The onboarding checkbox (`TermsAcceptSection.tsx`,
+  `TermsAcceptBody` string) stays as a general acknowledgment, and
+  `TermsPage.tsx` still records `termsAcceptedAt`.
+- **Explicit permission at the point of the actual action** (5.1.2(i)) —
+  this is the requirement a one-time onboarding checkbox doesn't satisfy on
+  its own, per Apple's guidance: consent needs to be tied to the actual
+  data-sharing action, not a generic blanket opt-in before the user has any
+  context. Since this app's core function _is_ the data-sharing action
+  (there's no separate "AI feature" to gate the way a summarize/generate
+  button would be), the natural "point of first use" is the first tap of
+  **Start** before a recording begins. Added `RecordingConsentModal.tsx`,
+  triggered from `ScheduleStartPage.tsx`'s `handleStart`: names the specific
+  data (recording + duration/timestamp/language), the recipient (UiT/
+  Divvun), the ML-speech-tech purpose and AI/third-party carve-out, with
+  Allow/Not now. Fires once (`recordingConsentGiven` in localStorage) since
+  every recording has the same recipient and purpose — not re-asked on
+  later recordings. Declining returns to Themes; nothing is sent.
+  Verified in-browser end to end, including that it does not re-fire on a
+  second recording.
 - [ ] `TermsAcceptBody` is a verbatim copy of the Finnish text in `sms.ftl`
       (translation bug, not blank) — worth fixing whenever the Sámi
       translation pass happens (see item 4).
+- [ ] New keys needing translation into the 7 real Sámi locales (currently
+      only in `en.ftl`/`nb.ftl` as master drafts): `TermsSharingTitle`,
+      `TermsSharingBody`, `TermsDeletionTitle`, `TermsDeletionBody`,
+      `RecordingConsentTitle`, `RecordingConsentBody`,
+      `RecordingConsentAllow`, `RecordingConsentDecline`.
+- [ ] `TermsGeneralTitle`/`Body`/`Link`/`Url` and `TermsOwnershipTitle`/
+      `Body1` are now unused in every locale (not just en/nb) — the
+      component no longer references them. Harmless to leave, but worth
+      deleting during the translation cleanup pass to avoid confusing
+      future translators with dead keys.
 
 ### 4. Fix broken/missing legal content in the app (in progress)
 
@@ -116,15 +153,15 @@ for sign-off rather than being published unilaterally.
       `/nb/privacy/`). Fixed: localized pages used where the site has one
       (`fi`, `nb`, `sv`), English fallback (`/privacy/`) used where it
       doesn't (`se`, `sma`, `smj`, `sje`, `sju`, `smn`, `sms`).
-- [x] `TermsRightsBody` (the license grant + deletion-instructions text)
-      rewritten in `nb.ftl` to name UiT/Divvun explicitly, disclose the
-      ML-based speech-technology use, state it's not used for LLM training
-      or sent to any third-party AI service, and use Sjur's bounded
-      future-sharing wording. Verified it parses as a single Fluent message
-      (an earlier draft with a blank-line paragraph break silently dropped
-      the second half — see finding below). **Needs Sjur/Børre review**
-      before treating as final, and still needs translating into the other
-      supported locales.
+- [x] `TermsRightsBody` rewritten in `nb.ftl`/`en.ftl` to name UiT/Divvun
+      explicitly, disclose the ML-based speech-technology use, and state
+      it's not used for LLM training or sent to any third-party AI
+      service. (Verified it parses as a single Fluent message — an earlier
+      draft with a blank-line paragraph break silently dropped the second
+      half, see finding below.) Since split further into `TermsSharingBody`
+      and `TermsDeletionBody` (see item 3) so each fact has its own
+      section. **Needs Sjur/Børre review** before treating as final, and
+      still needs translating into the other supported locales.
 - [ ] **Important scoping correction:** a full parse check of every locale
       file found that a _blank_ Fluent value (`Key = ` with nothing after)
       isn't just an empty string — it's invalid syntax, so Fluent drops the
